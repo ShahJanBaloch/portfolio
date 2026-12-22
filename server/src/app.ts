@@ -2,6 +2,7 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
+import apiRoutes from './routes';
 
 const app = express();
 
@@ -17,8 +18,6 @@ const limiter = rateLimit({
 app.use(limiter);
 
 // Routes
-app.get('/', (req, res) => {
-  res.send('Server is running');
-});
+app.use('/api', apiRoutes);
 
 export default app;
