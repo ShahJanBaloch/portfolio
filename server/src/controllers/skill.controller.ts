@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import * as skillService from './skill.service';
+import * as skillService from '../services/skill.service';
 
 export const getSkills = async (req: Request, res: Response) => {
   try {

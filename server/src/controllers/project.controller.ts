@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import * as projectService from './project.service';
+import * as projectService from '../services/project.service';
 
 export const getProjects = async (req: Request, res: Response) => {
   try {

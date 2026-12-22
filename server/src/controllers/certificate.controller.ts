@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import * as certificateService from './certificate.service';
+import * as certificateService from '../services/certificate.service';
 
 export const getCertificates = async (req: Request, res: Response) => {
   try {

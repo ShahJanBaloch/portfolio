@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import * as miscService from './misc.service';
+import * as miscService from '../services/misc.service';
 import * as authService from '../services/auth.service';
 import { sendEmail } from '../utils/mailer';
 
