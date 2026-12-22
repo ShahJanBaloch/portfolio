@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { contactSubmissionSchema, adminLoginSchema } from '../validators/misc.validator';
 import validate from '../middleware/validate';
 import * as miscController from '../controllers/misc.controller';
-import { protect }.from '../middleware/auth';
+import { protect } from '../middleware/auth';
 
 const router = Router();
 
