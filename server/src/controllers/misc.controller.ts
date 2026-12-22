@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import * as miscService from './misc.service';
+import * as authService from '../services/auth.service';
 import { sendEmail } from '../utils/mailer';
 
 export const submitContactForm = async (req: Request, res: Response) => {
@@ -26,13 +27,26 @@ export const getMessages = async (req: Request, res: Response) => {
 };
 
 export const login = async (req: Request, res: Response) => {
-  // Will be implemented later
-  res.json({ message: 'Admin login' });
+  try {
+    const { username, password } = req.body;
+    const token = await authService.login(username, password);
+
+    res.cookie(process.env.COOKIE_NAME, token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    });
+
+    res.json({ success: true, message: 'Logged in successfully', data: null });
+  } catch (error) {
+    res.status(401).json({ success: false, message: error.message, data: null });
+  }
 };
 
 export const logout = async (req: Request, res: Response) => {
-  // Will be implemented later
-  res.json({ message: 'Admin logout' });
+  res.clearCookie(process.env.COOKIE_NAME);
+  res.json({ success: true, message: 'Logged out successfully', data: null });
 };
 
 export const healthCheck = (req: Request, res: Response) => {
