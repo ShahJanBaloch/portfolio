@@ -1,5 +1,5 @@
 import { Schema, model, Document } from "mongoose";
-import { Skill as SkillType } from "@/shared/types";
+import { Skill as SkillType } from "shared";
 
 export interface ISkill extends SkillType, Document {}
 

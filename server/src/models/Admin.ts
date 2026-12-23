@@ -1,5 +1,5 @@
 import { Schema, model, Document } from "mongoose";
-import { Admin as AdminType } from "@/shared/types";
+import { Admin as AdminType } from "shared";
 
 export interface IAdmin extends AdminType, Document {}
 
