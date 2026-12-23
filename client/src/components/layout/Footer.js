@@ -1,0 +1,10 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Link } from "react-router-dom";
+import { FiGithub, FiArrowUp } from "react-icons/fi";
+const Footer = () => {
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    return (_jsx("footer", { className: "bg-secondary/50", children: _jsxs("div", { className: "container mx-auto px-4 py-8 sm:px-6 lg:px-8", children: [_jsxs("div", { className: "flex flex-col items-center justify-between md:flex-row", children: [_jsxs("div", { className: "text-center md:text-left", children: [_jsx("h3", { className: "font-heading text-lg font-bold", children: "Shah Jan" }), _jsx("p", { className: "text-sm text-muted-foreground", children: "Full-Stack Engineer" })] }), _jsxs("div", { className: "mt-4 flex gap-6 md:mt-0", children: [_jsx(Link, { to: "/", className: "text-muted-foreground hover:text-foreground", children: "Home" }), _jsx(Link, { to: "/about", className: "text-muted-foreground hover:text-foreground", children: "About" }), _jsx(Link, { to: "/projects", className: "text-muted-foreground hover:text-foreground", children: "Projects" }), _jsx(Link, { to: "/contact", className: "text-muted-foreground hover:text-foreground", children: "Contact" })] }), _jsx("div", { className: "mt-4 flex gap-6 md:mt-0", children: _jsx("a", { href: "https://github.com/ShahJanBaloch", target: "_blank", rel: "noopener noreferrer", className: "text-muted-foreground hover:text-foreground", children: _jsx(FiGithub, { className: "h-6 w-6" }) }) })] }), _jsxs("div", { className: "mt-8 flex flex-col items-center justify-between border-t border-border pt-8 sm:flex-row", children: [_jsxs("p", { className: "text-sm text-muted-foreground", children: ["\u00A9 ", new Date().getFullYear(), " Shah Jan. All rights reserved."] }), _jsxs("button", { onClick: scrollToTop, className: "mt-4 inline-flex items-center gap-2 text-muted-foreground hover:text-foreground sm:mt-0", children: ["Back to top ", _jsx(FiArrowUp, {})] })] })] }) }));
+};
+export default Footer;

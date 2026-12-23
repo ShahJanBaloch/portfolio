@@ -1,13 +1,8 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import Admin, { IAdmin } from "@/models/Admin";
+import Admin from "@/models/Admin";
 
-const JWT_SECRET = process.env.JWT_SECRET;
-
-if (!JWT_SECRET) {
-  console.error("Please define the JWT_SECRET environment variable");
-  process.exit(1);
-}
+const JWT_SECRET = process.env.JWT_SECRET as string;
 
 export const createInitialAdmin = async () => {
   const adminExists = await Admin.findOne();
@@ -35,14 +30,14 @@ export const login = async (username: string, password: string): Promise<string>
     throw new Error("Invalid credentials");
   }
 
-  const isMatch = await bcrypt.compare(password, admin.password);
+  const isMatch = await bcrypt.compare(password, (admin as any).password);
   if (!isMatch) {
     throw new Error("Invalid credentials");
   }
 
   const token = jwt.sign({ id: admin._id }, JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || "1h",
-  });
+  } as jwt.SignOptions);
 
   return token;
 };
