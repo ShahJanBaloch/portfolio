@@ -3,11 +3,14 @@ import * as miscService from '../services/misc.service';
 import * as authService from '../services/auth.service';
 import { sendEmail } from '../utils/mailer';
 
+const COOKIE_NAME = process.env.COOKIE_NAME as string;
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL as string;
+
 export const submitContactForm = async (req: Request, res: Response) => {
   try {
     const message = await miscService.saveContactMessage(req.body);
     await sendEmail({
-      to: process.env.CONTACT_EMAIL,
+      to: CONTACT_EMAIL,
       subject: `New message from ${req.body.name}: ${req.body.subject}`,
       text: req.body.message,
     });
@@ -17,7 +20,7 @@ export const submitContactForm = async (req: Request, res: Response) => {
   }
 };
 
-export const getMessages = async (req: Request, res: Response) => {
+export const getMessages = async (_req: Request, res: Response) => {
   try {
     const messages = await miscService.getContactMessages();
     res.json({ success: true, message: 'Messages retrieved successfully', data: messages });
@@ -31,24 +34,25 @@ export const login = async (req: Request, res: Response) => {
     const { username, password } = req.body;
     const token = await authService.login(username, password);
 
-    res.cookie(process.env.COOKIE_NAME, token, {
+    res.cookie(COOKIE_NAME, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
     res.json({ success: true, message: 'Logged in successfully', data: null });
   } catch (error) {
-    res.status(401).json({ success: false, message: error.message, data: null });
+    const err = error as { message: string };
+    res.status(401).json({ success: false, message: err.message, data: null });
   }
 };
 
-export const logout = async (req: Request, res: Response) => {
-  res.clearCookie(process.env.COOKIE_NAME);
+export const logout = async (_req: Request, res: Response) => {
+  res.clearCookie(COOKIE_NAME);
   res.json({ success: true, message: 'Logged out successfully', data: null });
 };
 
-export const healthCheck = (req: Request, res: Response) => {
+export const healthCheck = (_req: Request, res: Response) => {
   res.json({ message: 'Health check OK' });
 };

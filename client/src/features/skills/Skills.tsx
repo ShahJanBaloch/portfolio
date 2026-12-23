@@ -11,6 +11,7 @@ import {
   DiMongodb,
   DiGit,
   DiGithubBadge,
+  DiDotnet,
 } from "react-icons/di";
 import {
   SiTailwindcss,
@@ -18,7 +19,6 @@ import {
   SiVuedotjs,
   SiFastapi,
   SiDjango,
-  SiAspnet,
   SiFlutter,
   SiDart,
   SiMysql,
@@ -28,8 +28,9 @@ import {
   SiVercel,
   SiArduino,
 } from "react-icons/si";
+import type { Skill } from "shared";
 
-const iconMap = {
+const iconMap: Record<string, JSX.Element | null> = {
   HTML: <DiHtml5 />,
   CSS: <DiCss3 />,
   "Tailwind CSS": <SiTailwindcss />,
@@ -41,7 +42,7 @@ const iconMap = {
   "Express.js": <DiNodejs />,
   FastAPI: <SiFastapi />,
   Django: <SiDjango />,
-  "ASP.NET Core": <SiAspnet />,
+  "ASP.NET Core": <DiDotnet />,
   Flutter: <SiFlutter />,
   Dart: <SiDart />,
   MongoDB: <DiMongodb />,
@@ -69,20 +70,21 @@ const categories = [
 ];
 
 const Skills = () => {
-  const [skills, setSkills] = useState([]);
-  const [filteredSkills, setFilteredSkills] = useState([]);
+  const [skills, setSkills] = useState<Skill[]>([]);
+  const [filteredSkills, setFilteredSkills] = useState<Skill[]>([]);
   const [activeCategory, setActiveCategory] = useState("All");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchSkills = async () => {
       try {
         const response = await axios.get("/api/skills");
-        setSkills(response.data.data);
-        setFilteredSkills(response.data.data);
+        const skillData = response.data.data as Skill[];
+        setSkills(skillData);
+        setFilteredSkills(skillData);
       } catch (err) {
-        setError(err);
+        setError(err instanceof Error ? err.message : "Failed to fetch skills");
       } finally {
         setLoading(false);
       }
@@ -91,7 +93,7 @@ const Skills = () => {
     fetchSkills();
   }, []);
 
-  const handleFilter = (category) => {
+  const handleFilter = (category: string) => {
     setActiveCategory(category);
     if (category === "All") {
       setFilteredSkills(skills);
@@ -101,7 +103,7 @@ const Skills = () => {
   };
 
   if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
+  if (error) return <div>Error: {error}</div>;
 
   return (
     <>

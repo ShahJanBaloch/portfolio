@@ -2,19 +2,20 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import MetaTag from "../../components/MetaTag";
+import type { Certificate } from "shared";
 
 const Certificates = () => {
-  const [certificates, setCertificates] = useState([]);
+  const [certificates, setCertificates] = useState<Certificate[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchCertificates = async () => {
       try {
         const response = await axios.get("/api/certificates");
-        setCertificates(response.data.data);
+        setCertificates(response.data.data as Certificate[]);
       } catch (err) {
-        setError(err);
+        setError(err instanceof Error ? err.message : "Failed to fetch certificates");
       } finally {
         setLoading(false);
       }
@@ -24,7 +25,7 @@ const Certificates = () => {
   }, []);
 
   if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
+  if (error) return <div>Error: {error}</div>;
 
   return (
     <>

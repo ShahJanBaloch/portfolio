@@ -15,8 +15,14 @@ const contactSchema = z.object({
   honeypot: z.string().optional(),
 });
 
+type ContactFormData = z.infer<typeof contactSchema>;
+
 const Contact = () => {
-  const [formState, setFormState] = useState({
+  const [formState, setFormState] = useState<{
+    loading: boolean;
+    error: string | null;
+    success: boolean;
+  }>({
     loading: false,
     error: null,
     success: false,
@@ -27,12 +33,12 @@ const Contact = () => {
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm({
+  } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = async (data) => {
-    if (data.honeypot) return; // SPAM!
+  const onSubmit = async (data: ContactFormData) => {
+    if (data.honeypot) return;
 
     setFormState({ loading: true, error: null, success: false });
 
@@ -140,38 +146,43 @@ const Contact = () => {
                   </p>
                 )}
               </div>
-              <input type="text" {...register("honeypot")} className="hidden" />
-              <div>
-                <button
-                  type="submit"
-                  disabled={formState.loading}
-                  className="w-full rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90 disabled:bg-primary/50"
-                >
-                  {formState.loading ? "Sending..." : "Send Message"}
-                </button>
-              </div>
+              <input
+                type="text"
+                {...register("honeypot")}
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+              />
+              <button
+                type="submit"
+                disabled={formState.loading}
+                className="w-full rounded-md bg-primary px-8 py-3 font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+              >
+                {formState.loading ? "Sending..." : "Send Message"}
+              </button>
               {formState.success && (
-                <p className="text-green-500">Message sent successfully!</p>
+                <p className="text-center text-sm text-green-500">
+                  Message sent successfully!
+                </p>
               )}
               {formState.error && (
-                <p className="text-destructive">{formState.error}</p>
+                <p className="text-center text-sm text-destructive">
+                  {formState.error}
+                </p>
               )}
             </form>
           </div>
 
-          <div className="mt-16 text-center">
-            <h3 className="text-lg font-semibold">Or find me on</h3>
-            <div className="mt-4 flex justify-center gap-6">
-              <a
-                href="https://github.com/ShahJanBaloch"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <FiGithub className="h-8 w-8" />
-              </a>
-              {/* LinkedIn and Email will be added once verified */}
-            </div>
+          <div className="mx-auto mt-16 flex justify-center">
+            <a
+              href="https://github.com/shah-jan"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-muted-foreground hover:text-foreground"
+            >
+              <FiGithub className="h-5 w-5" />
+              <span>Find me on GitHub</span>
+            </a>
           </div>
         </div>
       </section>

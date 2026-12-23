@@ -4,20 +4,21 @@ import axios from "axios";
 import { useParams, Link } from "react-router-dom";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 import MetaTag from "../../components/MetaTag";
+import type { Project } from "shared";
 
 const ProjectDetail = () => {
   const { slug } = useParams();
-  const [project, setProject] = useState(null);
+  const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchProject = async () => {
       try {
         const response = await axios.get(`/api/projects/${slug}`);
-        setProject(response.data.data);
+        setProject(response.data.data as Project);
       } catch (err) {
-        setError(err);
+        setError(err instanceof Error ? err.message : "Failed to fetch project");
       } finally {
         setLoading(false);
       }
@@ -27,7 +28,7 @@ const ProjectDetail = () => {
   }, [slug]);
 
   if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
+  if (error) return <div>Error: {error}</div>;
   if (!project) return <div>Project not found</div>;
 
   return (
@@ -96,7 +97,7 @@ const ProjectDetail = () => {
               </div>
               <h3 className="mt-8 font-heading text-xl font-bold">Features</h3>
               <ul className="mt-4 list-inside list-disc space-y-2 text-muted-foreground">
-                {project.features.map((feature, index) => (
+                {project.features.map((feature: string, index: number) => (
                   <li key={index}>{feature}</li>
                 ))}
               </ul>
@@ -110,7 +111,7 @@ const ProjectDetail = () => {
                 Technology Stack
               </h2>
               <div className="mt-4 flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
+                {project.technologies.map((tech: string) => (
                   <span
                     key={tech}
                     className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground"

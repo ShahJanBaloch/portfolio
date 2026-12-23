@@ -13,7 +13,7 @@ const storage = new CloudinaryStorage({
   params: {
     folder: "portfolio",
     allowed_formats: ["jpg", "png", "gif"],
-  },
+  } as any,
 });
 
 const upload = multer({ storage });

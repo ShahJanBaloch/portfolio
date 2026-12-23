@@ -3,24 +3,26 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import MetaTag from "../../components/MetaTag";
+import type { Project } from "shared";
 
 const categories = ["All", "Web", "Mobile", "AI/IoT"];
 
 const Projects = () => {
-  const [projects, setProjects] = useState([]);
-  const [filteredProjects, setFilteredProjects] = useState([]);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [filteredProjects, setFilteredProjects] = useState<Project[]>([]);
   const [activeCategory, setActiveCategory] = useState("All");
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchProjects = async () => {
       try {
         const response = await axios.get("/api/projects");
-        setProjects(response.data.data);
-        setFilteredProjects(response.data.data);
+        const projectData = response.data.data as Project[];
+        setProjects(projectData);
+        setFilteredProjects(projectData);
       } catch (err) {
-        setError(err);
+        setError(err instanceof Error ? err.message : "Failed to fetch projects");
       } finally {
         setLoading(false);
       }
@@ -29,7 +31,7 @@ const Projects = () => {
     fetchProjects();
   }, []);
 
-  const handleFilter = (category) => {
+  const handleFilter = (category: string) => {
     setActiveCategory(category);
     if (category === "All") {
       setFilteredProjects(projects);
@@ -41,7 +43,7 @@ const Projects = () => {
   };
 
   if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error.message}</div>;
+  if (error) return <div>Error: {error}</div>;
 
   return (
     <>
@@ -109,7 +111,7 @@ const Projects = () => {
                     {project.summary}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
+                    {project.technologies.map((tech: string) => (
                       <span
                         key={tech}
                         className="rounded-full bg-primary/10 px-2 py-1 text-xs text-primary"
