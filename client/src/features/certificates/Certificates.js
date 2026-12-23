@@ -14,7 +14,7 @@ const Certificates = () => {
                 setCertificates(response.data.data);
             }
             catch (err) {
-                setError(err);
+                setError(err instanceof Error ? err.message : "Failed to fetch certificates");
             }
             finally {
                 setLoading(false);
@@ -25,7 +25,7 @@ const Certificates = () => {
     if (loading)
         return _jsx("div", { children: "Loading..." });
     if (error)
-        return _jsxs("div", { children: ["Error: ", error.message] });
+        return _jsxs("div", { children: ["Error: ", error] });
     return (_jsxs(_Fragment, { children: [_jsx(MetaTag, { title: "Certificates - Shah Jan", description: "A collection of Shah Jan's certifications and professional recognitions.", keywords: "certificates, awards, recognition, professional, development" }), _jsx("section", { id: "certificates", className: "py-24", children: _jsxs("div", { className: "container mx-auto", children: [_jsxs(motion.div, { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5 }, className: "text-center", children: [_jsx("h2", { className: "font-heading text-3xl font-bold md:text-4xl", children: "Certificates & Awards" }), _jsx("p", { className: "mx-auto mt-4 max-w-3xl text-muted-foreground", children: "A collection of my certifications and professional recognitions." })] }), _jsx(motion.div, { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5, delay: 0.2 }, className: "mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3", children: certificates.length > 0 ? (certificates.map((cert) => (_jsxs("div", { className: "group overflow-hidden rounded-lg bg-secondary/50", children: [_jsx("img", { src: cert.imageUrl, alt: cert.title, className: "h-48 w-full object-cover" }), _jsxs("div", { className: "p-6", children: [_jsx("h3", { className: "font-heading text-xl font-bold", children: cert.title }), _jsxs("p", { className: "mt-2 text-sm text-muted-foreground", children: ["Issued by ", cert.issuer, " on", " ", new Date(cert.issueDate).toLocaleDateString()] }), cert.verificationUrl && (_jsx("a", { href: cert.verificationUrl, target: "_blank", rel: "noopener noreferrer", className: "mt-4 inline-block font-semibold text-primary hover:underline", children: "Verify Certificate" }))] })] }, cert._id)))) : (_jsx("div", { className: "col-span-full text-center text-muted-foreground", children: _jsx("p", { children: "No certificates to display at the moment. Please check back later." }) })) })] }) })] }));
 };
 export default Certificates;

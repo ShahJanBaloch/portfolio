@@ -1,7 +1,42 @@
 import { motion } from "framer-motion";
 import MetaTag from "../../components/MetaTag";
 
+const timelineVariants = {
+  hidden: { opacity: 0, x: -20 },
+  show: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: {
+      duration: 0.5,
+      delay: i * 0.15,
+      ease: "easeOut",
+    },
+  }),
+};
+
 const About = () => {
+  const timelineItems = [
+    {
+      year: "2021 - Started University",
+      description:
+        "Began my Computer Science degree at the University of Turbat.",
+    },
+    {
+      year: "2022 - Explored Web Development",
+      description:
+        "Dived into HTML, CSS, and JavaScript, building my first websites.",
+    },
+    {
+      year: "2023 - Mastered React & Node.js",
+      description: "Focused on full-stack development with the MERN stack.",
+    },
+    {
+      year: "2024 - Entered Mobile & AI",
+      description:
+        "Started building mobile apps with Flutter and exploring AI integration.",
+    },
+  ];
+
   return (
     <>
       <MetaTag
@@ -13,7 +48,8 @@ const About = () => {
         <div className="container mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
             className="text-center"
           >
@@ -27,8 +63,9 @@ const About = () => {
           <div className="mt-12 grid items-center gap-12 md:grid-cols-2">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.5, delay: 0.15 }}
             >
               <h3 className="font-heading text-2xl font-bold">
                 Who is Shah Jan?
@@ -39,74 +76,82 @@ const About = () => {
                 applications, and practical AI-powered solutions.
               </p>
               <div className="mt-6 space-y-4">
-                <div className="flex items-center">
+                <motion.div
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.3 }}
+                  className="flex items-center"
+                >
                   <span className="w-24 font-semibold">Education:</span>
                   <span>BS in Computer Science</span>
-                </div>
-                <div className="flex items-center">
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.45 }}
+                  className="flex items-center"
+                >
                   <span className="w-24 font-semibold">University:</span>
                   <span>University of Turbat</span>
-                </div>
-                <div className="flex items-center">
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.6 }}
+                  className="flex items-center"
+                >
                   <span className="w-24 font-semibold">Location:</span>
                   <span>Turbat, Pakistan</span>
-                </div>
+                </motion.div>
               </div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.5, delay: 0.3 }}
             >
               <h3 className="font-heading text-2xl font-bold">
                 Development Journey
               </h3>
               <div className="relative mt-6">
-                <div className="absolute left-4 top-0 h-full w-0.5 bg-border" />
+                <motion.div
+                  initial={{ scaleY: 0, opacity: 0 }}
+                  whileInView={{ scaleY: 1, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
+                  style={{ originY: 0 }}
+                  className="absolute left-4 top-0 h-full w-0.5 bg-border"
+                />
                 <div className="space-y-8">
-                  <div className="relative">
-                    <div className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-primary" />
-                    <div className="ml-12">
-                      <h4 className="font-bold">2021 - Started University</h4>
-                      <p className="text-sm text-muted-foreground">
-                        Began my Computer Science degree at the University of
-                        Turbat.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="relative">
-                    <div className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-primary" />
-                    <div className="ml-12">
-                      <h4 className="font-bold">
-                        2022 - Explored Web Development
-                      </h4>
-                      <p className="text-sm text-muted-foreground">
-                        Dived into HTML, CSS, and JavaScript, building my first
-                        websites.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="relative">
-                    <div className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-primary" />
-                    <div className="ml-12">
-                      <h4 className="font-bold">
-                        2023 - Mastered React & Node.js
-                      </h4>
-                      <p className="text-sm text-muted-foreground">
-                        Focused on full-stack development with the MERN stack.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="relative">
-                    <div className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-primary" />
-                    <div className="ml-12">
-                      <h4 className="font-bold">2024 - Entered Mobile & AI</h4>
-                      <p className="text-sm text-muted-foreground">
-                        Started building mobile apps with Flutter and exploring
-                        AI integration.
-                      </p>
-                    </div>
-                  </div>
+                  {timelineItems.map((item, i) => (
+                    <motion.div
+                      key={item.year}
+                      custom={i}
+                      variants={timelineVariants}
+                      initial="hidden"
+                      whileInView="show"
+                      viewport={{ once: true }}
+                      className="relative"
+                    >
+                      <motion.div
+                        initial={{ scale: 0, opacity: 0 }}
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.3, delay: 0.5 + i * 0.15 }}
+                        className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-primary"
+                      />
+                      <div className="ml-12">
+                        <h4 className="font-bold">{item.year}</h4>
+                        <p className="text-sm text-muted-foreground">
+                          {item.description}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
               </div>
             </motion.div>

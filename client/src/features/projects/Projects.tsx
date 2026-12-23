@@ -7,6 +7,21 @@ import type { Project } from "shared";
 
 const categories = ["All", "Web", "Mobile", "AI/IoT"];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
+
 const Projects = () => {
   const [projects, setProjects] = useState<Project[]>([]);
   const [filteredProjects, setFilteredProjects] = useState<Project[]>([]);
@@ -22,7 +37,9 @@ const Projects = () => {
         setProjects(projectData);
         setFilteredProjects(projectData);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to fetch projects");
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch projects",
+        );
       } finally {
         setLoading(false);
       }
@@ -56,7 +73,8 @@ const Projects = () => {
         <div className="container mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
             className="text-center"
           >
@@ -69,7 +87,8 @@ const Projects = () => {
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mt-8 flex flex-wrap justify-center gap-2"
           >
@@ -88,20 +107,22 @@ const Projects = () => {
             ))}
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-100px" }}
             className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
           >
             {filteredProjects.map((project) => (
-              <div
+              <motion.div
                 key={project.slug}
-                className="group overflow-hidden rounded-lg bg-secondary/50"
+                variants={itemVariants}
+                className="group overflow-hidden rounded-lg bg-secondary/50 transition-transform duration-300 hover:-translate-y-1"
               >
                 <img
                   src={project.thumbnail}
                   alt={project.name}
-                  className="h-48 w-full object-cover"
+                  className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="p-6">
                   <h3 className="font-heading text-xl font-bold">
@@ -129,7 +150,7 @@ const Projects = () => {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>

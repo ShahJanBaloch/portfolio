@@ -18,7 +18,9 @@ const ProjectDetail = () => {
         const response = await axios.get(`/api/projects/${slug}`);
         setProject(response.data.data as Project);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to fetch project");
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch project",
+        );
       } finally {
         setLoading(false);
       }

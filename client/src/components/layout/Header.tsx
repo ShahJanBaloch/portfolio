@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import { ThemeToggle } from "../ui/ThemeToggle";
+import { useScrambleText } from "../../hooks/useScrambleText";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -11,6 +12,59 @@ const navLinks = [
   { name: "Certificates", path: "/certificates" },
   { name: "Contact", path: "/contact" },
 ];
+
+const ScrambledNavLink = ({
+  link,
+  isActive,
+}: {
+  link: { name: string; path: string };
+  isActive: boolean;
+}) => {
+  const { displayText, handlers } = useScrambleText(link.name);
+
+  return (
+    <NavLink
+      to={link.path}
+      className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+        isActive
+          ? "bg-primary text-primary-foreground"
+          : "text-foreground hover:bg-accent hover:text-accent-foreground"
+      }`}
+      aria-label={link.name}
+      {...handlers}
+    >
+      {displayText}
+    </NavLink>
+  );
+};
+
+const MobileScrambledNavLink = ({
+  link,
+  isActive,
+  onClick,
+}: {
+  link: { name: string; path: string };
+  isActive: boolean;
+  onClick: () => void;
+}) => {
+  const { displayText, handlers } = useScrambleText(link.name);
+
+  return (
+    <NavLink
+      to={link.path}
+      onClick={onClick}
+      className={`block rounded-md px-3 py-2 text-base font-medium transition-colors ${
+        isActive
+          ? "bg-primary text-primary-foreground"
+          : "text-foreground hover:bg-accent hover:text-accent-foreground"
+      }`}
+      aria-label={link.name}
+      {...handlers}
+    >
+      {displayText}
+    </NavLink>
+  );
+};
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,19 +82,11 @@ const Header = () => {
           <div className="hidden md:block">
             <nav className="flex items-center space-x-4">
               {navLinks.map((link) => (
-                <NavLink
+                <ScrambledNavLink
                   key={link.name}
-                  to={link.path}
-                  className={({ isActive }) =>
-                    `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                      isActive
-                        ? "bg-primary text-primary-foreground"
-                        : "text-foreground hover:bg-accent hover:text-accent-foreground"
-                    }`
-                  }
-                >
-                  {link.name}
-                </NavLink>
+                  link={link}
+                  isActive={false}
+                />
               ))}
               <ThemeToggle />
             </nav>
@@ -65,20 +111,12 @@ const Header = () => {
         <div className="md:hidden">
           <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
             {navLinks.map((link) => (
-              <NavLink
+              <MobileScrambledNavLink
                 key={link.name}
-                to={link.path}
+                link={link}
+                isActive={false}
                 onClick={() => setIsOpen(false)}
-                className={({ isActive }) =>
-                  `block rounded-md px-3 py-2 text-base font-medium transition-colors ${
-                    isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "text-foreground hover:bg-accent hover:text-accent-foreground"
-                  }`
-                }
-              >
-                {link.name}
-              </NavLink>
+              />
             ))}
           </div>
         </div>

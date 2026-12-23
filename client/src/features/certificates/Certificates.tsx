@@ -15,7 +15,9 @@ const Certificates = () => {
         const response = await axios.get("/api/certificates");
         setCertificates(response.data.data as Certificate[]);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to fetch certificates");
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch certificates",
+        );
       } finally {
         setLoading(false);
       }

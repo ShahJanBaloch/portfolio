@@ -69,6 +69,28 @@ const categories = [
   "Tools",
 ];
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5,
+      ease: "easeOut",
+    },
+  },
+};
+
 const Skills = () => {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [filteredSkills, setFilteredSkills] = useState<Skill[]>([]);
@@ -116,7 +138,8 @@ const Skills = () => {
         <div className="container mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
             className="text-center"
           >
@@ -129,15 +152,16 @@ const Skills = () => {
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5, delay: 0.15 }}
             className="mt-8 flex flex-wrap justify-center gap-2"
           >
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => handleFilter(category)}
-                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-md px-4 py-2 text-sm font-medium transition-all duration-200 hover:scale-105 ${
                   activeCategory === category
                     ? "bg-primary text-primary-foreground"
                     : "bg-secondary text-secondary-foreground hover:bg-accent"
@@ -148,21 +172,24 @@ const Skills = () => {
             ))}
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-100px" }}
             className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-6"
           >
             {filteredSkills.map((skill) => (
-              <div
+              <motion.div
                 key={skill.name}
-                className="flex flex-col items-center rounded-lg bg-secondary/50 p-4 text-center"
+                variants={itemVariants}
+                whileHover={{ y: -4, scale: 1.02 }}
+                className="flex flex-col items-center rounded-lg bg-secondary/50 p-4 text-center transition-all duration-300"
               >
-                <div className="mb-2 text-4xl">
+                <div className="mb-2 text-4xl transition-transform duration-300 group-hover:scale-110">
                   {iconMap[skill.name] || <div className="h-8 w-8" />}
                 </div>
                 <h4 className="font-semibold">{skill.name}</h4>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>
