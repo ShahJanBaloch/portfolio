@@ -1,12 +1,18 @@
 import { jsx as _jsx } from "react/jsx-runtime";
-import { Navigate, Outlet } from "react-router-dom";
-const useAuth = () => {
-    // In a real app, you'd have a proper auth check here
-    const user = { loggedIn: false }; // Placeholder
-    return user && user.loggedIn;
-};
+import { useEffect } from "react";
+import { Navigate, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "./hooks/useAuth";
 const ProtectedRoute = () => {
-    const isAuth = useAuth();
-    return isAuth ? _jsx(Outlet, {}) : _jsx(Navigate, { to: "/admin/login" });
+    const { isAuthenticated, isLoading } = useAuth();
+    const navigate = useNavigate();
+    useEffect(() => {
+        if (!isLoading && !isAuthenticated) {
+            navigate("/admin/login");
+        }
+    }, [isAuthenticated, isLoading, navigate]);
+    if (isLoading) {
+        return (_jsx("div", { className: "min-h-screen flex items-center justify-center bg-[#0a0f1a]", children: _jsx("div", { className: "text-cyan-400 text-lg", children: "Loading..." }) }));
+    }
+    return isAuthenticated ? _jsx(Outlet, {}) : _jsx(Navigate, { to: "/admin/login" });
 };
 export default ProtectedRoute;

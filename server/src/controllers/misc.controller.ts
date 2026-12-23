@@ -70,3 +70,20 @@ export const logout = async (_req: Request, res: Response) => {
 export const healthCheck = (_req: Request, res: Response) => {
   res.json({ message: "Health check OK" });
 };
+
+export const getDashboardStats = async (_req: Request, res: Response) => {
+  try {
+    const stats = await miscService.getDashboardStats();
+    res.json({
+      success: true,
+      message: "Stats retrieved successfully",
+      data: stats,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Error retrieving stats",
+      data: null,
+    });
+  }
+};

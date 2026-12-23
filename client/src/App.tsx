@@ -19,41 +19,14 @@ const CertificatesPage = React.lazy(
 const ContactPage = React.lazy(() => import("./features/contact/Contact"));
 
 // Lazy-loaded admin components
-const AdminLayout = React.lazy(() =>
-  import("./features/admin/placeholders").then((module) => ({
-    default: module.AdminLayout,
-  })),
-);
-const AdminLogin = React.lazy(() =>
-  import("./features/admin/placeholders").then((module) => ({
-    default: module.AdminLogin,
-  })),
-);
-const AdminProjects = React.lazy(() =>
-  import("./features/admin/placeholders").then((module) => ({
-    default: module.AdminProjects,
-  })),
-);
-const AdminSkills = React.lazy(() =>
-  import("./features/admin/placeholders").then((module) => ({
-    default: module.AdminSkills,
-  })),
-);
-const AdminCertificates = React.lazy(() =>
-  import("./features/admin/placeholders").then((module) => ({
-    default: module.AdminCertificates,
-  })),
-);
-const AdminMessages = React.lazy(() =>
-  import("./features/admin/placeholders").then((module) => ({
-    default: module.AdminMessages,
-  })),
-);
-const NotFound = React.lazy(() =>
-  import("./features/admin/placeholders").then((module) => ({
-    default: module.NotFound,
-  })),
-);
+const AdminLayout = React.lazy(() => import("./features/admin/AdminLayout"));
+const AdminLogin = React.lazy(() => import("./features/admin/AdminLogin"));
+const AdminDashboard = React.lazy(() => import("./features/admin/AdminDashboard"));
+const AdminProjects = React.lazy(() => import("./features/admin/AdminProjects"));
+const AdminSkills = React.lazy(() => import("./features/admin/AdminSkills"));
+const AdminCertificates = React.lazy(() => import("./features/admin/AdminCertificates"));
+const AdminMessages = React.lazy(() => import("./features/admin/AdminMessages"));
+const NotFound = React.lazy(() => import("./features/admin/NotFound"));
 
 const App = () => {
   return (
@@ -77,6 +50,7 @@ const App = () => {
             </Route>
             <Route path="/admin" element={<ProtectedRoute />}>
               <Route element={<AdminLayout />}>
+                <Route index element={<AdminDashboard />} />
                 <Route path="projects" element={<AdminProjects />} />
                 <Route path="skills" element={<AdminSkills />} />
                 <Route path="certificates" element={<AdminCertificates />} />
