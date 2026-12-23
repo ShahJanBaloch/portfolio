@@ -12,7 +12,7 @@ export const createInitialAdmin = async () => {
 
     if (!username || !password) {
       console.error(
-        "Please define ADMIN_USERNAME and ADMIN_PASSWORD environment variables"
+        "Please define ADMIN_USERNAME and ADMIN_PASSWORD environment variables",
       );
       process.exit(1);
     }
@@ -24,18 +24,21 @@ export const createInitialAdmin = async () => {
   }
 };
 
-export const login = async (username: string, password: string): Promise<string> => {
+export const login = async (
+  username: string,
+  password: string,
+): Promise<string> => {
   const admin = await Admin.findOne({ username });
   if (!admin) {
     throw new Error("Invalid credentials");
   }
 
-  const isMatch = await bcrypt.compare(password, (admin as any).password);
+  const isMatch = await bcrypt.compare(password, admin.get("password"));
   if (!isMatch) {
     throw new Error("Invalid credentials");
   }
 
-  const token = jwt.sign({ id: admin._id }, JWT_SECRET, {
+  const token = jwt.sign({ id: admin._id.toString() }, JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || "1h",
   } as jwt.SignOptions);
 

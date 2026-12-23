@@ -1,7 +1,7 @@
-import ContactMessage, { IContactMessage } from '../models/ContactMessage';
+import ContactMessage, { IContactMessage } from "../models/ContactMessage";
 
 export const saveContactMessage = async (
-  messageData: Partial<IContactMessage>
+  messageData: Partial<IContactMessage>,
 ): Promise<IContactMessage> => {
   const message = new ContactMessage(messageData);
   return await message.save();

@@ -1,7 +1,7 @@
-import app from './app';
-import dotenv from 'dotenv';
-import connectDB from './config/database';
-import { createInitialAdmin } from './services/auth.service';
+import app from "./app";
+import dotenv from "dotenv";
+import connectDB from "./config/database";
+import { createInitialAdmin } from "./services/auth.service";
 
 dotenv.config();
 

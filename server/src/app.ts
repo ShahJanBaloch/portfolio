@@ -1,10 +1,10 @@
-import express from 'express';
-import helmet from 'helmet';
-import cors from 'cors';
-import rateLimit from 'express-rate-limit';
-import cookieParser from 'cookie-parser';
-import apiRoutes from './routes';
-import { errorHandler, notFound } from './middleware/errorHandler';
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
+import rateLimit from "express-rate-limit";
+import cookieParser from "cookie-parser";
+import apiRoutes from "./routes";
+import { errorHandler, notFound } from "./middleware/errorHandler";
 
 const app = express();
 
@@ -21,7 +21,7 @@ const limiter = rateLimit({
 app.use(limiter);
 
 // Routes
-app.use('/api', apiRoutes);
+app.use("/api", apiRoutes);
 
 // Error Handling
 app.use(notFound);
