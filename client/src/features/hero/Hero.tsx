@@ -1,12 +1,19 @@
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiDownload, FiGithub } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
+import MetaTag from '../../components/MetaTag';
 
 const titles = ['Full-Stack Engineer', 'Flutter Developer', 'AI Integrator'];
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center text-center overflow-hidden">
+    <>
+      <MetaTag
+        title="Shah Jan - Full-Stack Engineer"
+        description="Shah Jan is a full-stack engineer, Flutter developer, and AI integrator."
+        keywords="full-stack, flutter, ai, engineer, developer"
+      />
+      <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center text-center overflow-hidden">
       <div className="absolute inset-0 bg-grid-pattern opacity-5" />
       <div className="relative z-10">
         <motion.h1

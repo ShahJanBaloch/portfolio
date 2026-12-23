@@ -1,8 +1,15 @@
 import { motion } from 'framer-motion';
+import MetaTag from '../../components/MetaTag';
 
 const About = () => {
   return (
-    <section id="about" className="py-24">
+    <>
+      <MetaTag
+        title="About Shah Jan"
+        description="Learn about Shah Jan's background, education, and development journey."
+        keywords="about, background, education, journey, shah jan"
+      />
+      <section id="about" className="py-24">
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

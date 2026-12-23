@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useParams, Link } from 'react-router-dom';
 import { FiGithub, FiExternalLink } from 'react-icons/fi';
+import MetaTag from '../../components/MetaTag';
 
 const ProjectDetail = () => {
   const { slug } = useParams();
@@ -30,7 +31,13 @@ const ProjectDetail = () => {
   if (!project) return <div>Project not found</div>;
 
   return (
-    <section className="py-24">
+    <>
+      <MetaTag
+        title={`${project.name} - Shah Jan`}
+        description={project.summary}
+        keywords={project.technologies.join(', ')}
+      />
+      <section className="py-24">
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

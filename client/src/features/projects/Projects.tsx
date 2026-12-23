@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import MetaTag from '../../components/MetaTag';
 
 const categories = ['All', 'Web', 'Mobile', 'AI/IoT'];
 
@@ -41,7 +42,13 @@ const Projects = () => {
   if (error) return <div>Error: {error.message}</div>;
 
   return (
-    <section id="projects" className="py-24">
+    <>
+      <MetaTag
+        title="Projects - Shah Jan"
+        description="A selection of Shah Jan's work, from web apps to mobile solutions."
+        keywords="projects, web, mobile, ai, iot, portfolio"
+      />
+      <section id="projects" className="py-24">
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

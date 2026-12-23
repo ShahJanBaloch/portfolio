@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import MetaTag from '../../components/MetaTag';
 
 const categories = ['All', 'Frontend', 'Backend', 'Mobile', 'Data', 'AI', 'Tools'];
 
@@ -40,7 +41,13 @@ const Skills = () => {
   if (error) return <div>Error: {error.message}</div>;
 
   return (
-    <section id="skills" className="py-24">
+    <>
+      <MetaTag
+        title="Skills - Shah Jan"
+        description="A list of Shah Jan's technical skills and toolkit."
+        keywords="skills, toolkit, frontend, backend, mobile, data, ai, tools"
+      />
+      <section id="skills" className="py-24">
       <div className="container mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
