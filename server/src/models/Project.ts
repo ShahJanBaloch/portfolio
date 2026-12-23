@@ -1,5 +1,5 @@
 import { Schema, model, Document } from "mongoose";
-import { Project as ProjectType } from "../../shared/src/types";
+import { Project as ProjectType } from "@/shared/types";
 
 export interface IProject extends ProjectType, Document {}
 

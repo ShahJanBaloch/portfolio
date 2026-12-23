@@ -1,5 +1,5 @@
 import { Schema, model, Document } from "mongoose";
-import { ContactMessage as ContactMessageType } from "../../shared/src/types";
+import { ContactMessage as ContactMessageType } from "@/shared/types";
 
 export interface IContactMessage extends ContactMessageType, Document {}
 

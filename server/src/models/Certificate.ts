@@ -1,5 +1,5 @@
 import { Schema, model, Document } from "mongoose";
-import { Certificate as CertificateType } from "../../shared/src/types";
+import { Certificate as CertificateType } from "@/shared/types";
 
 export interface ICertificate extends CertificateType, Document {}
 
