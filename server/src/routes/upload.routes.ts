@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
-import upload from "@/services/cloudinary.service";
-import { protect } from "@/middleware/auth";
+import upload from "../services/cloudinary.service";
+import { protect } from "../middleware/auth";
 
 const router = Router();
 

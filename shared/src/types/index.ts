@@ -5,7 +5,7 @@ import {
   certificateSchema, 
   contactMessageSchema, 
   adminSchema 
-} from './schemas';
+} from '../schemas';
 
 export type Project = z.infer<typeof projectSchema>;
 export type Skill = z.infer<typeof skillSchema>;
