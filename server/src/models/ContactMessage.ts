@@ -1,5 +1,5 @@
-import { Schema, model, Document } from 'mongoose';
-import { ContactMessage as ContactMessageType } from 'shared';
+import { Schema, model, Document } from "mongoose";
+import { ContactMessage as ContactMessageType } from "@/shared/types";
 
 export interface IContactMessage extends ContactMessageType, Document {}
 
@@ -14,6 +14,9 @@ const contactMessageSchema = new Schema<IContactMessage>(
   { timestamps: true }
 );
 
-const ContactMessage = model<IContactMessage>('ContactMessage', contactMessageSchema);
+const ContactMessage = model<IContactMessage>(
+  "ContactMessage",
+  contactMessageSchema
+);
 
 export default ContactMessage;

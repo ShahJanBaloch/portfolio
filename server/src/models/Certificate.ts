@@ -1,5 +1,5 @@
-import { Schema, model, Document } from 'mongoose';
-import { Certificate as CertificateType } from 'shared';
+import { Schema, model, Document } from "mongoose";
+import { Certificate as CertificateType } from "../../shared/src/types";
 
 export interface ICertificate extends CertificateType, Document {}
 
@@ -16,6 +16,6 @@ const certificateSchema = new Schema<ICertificate>(
   { timestamps: true }
 );
 
-const Certificate = model<ICertificate>('Certificate', certificateSchema);
+const Certificate = model<ICertificate>("Certificate", certificateSchema);
 
 export default Certificate;

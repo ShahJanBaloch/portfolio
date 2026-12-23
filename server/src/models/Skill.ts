@@ -1,5 +1,5 @@
-import { Schema, model, Document } from 'mongoose';
-import { Skill as SkillType } from 'shared';
+import { Schema, model, Document } from "mongoose";
+import { Skill as SkillType } from "@/shared/types";
 
 export interface ISkill extends SkillType, Document {}
 
@@ -8,7 +8,7 @@ const skillSchema = new Schema<ISkill>(
     name: { type: String, required: true },
     category: {
       type: String,
-      enum: ['frontend', 'backend', 'mobile', 'data', 'ai', 'tools'],
+      enum: ["frontend", "backend", "mobile", "data", "ai", "tools"],
       required: true,
     },
     description: { type: String },
@@ -19,6 +19,6 @@ const skillSchema = new Schema<ISkill>(
   { timestamps: true }
 );
 
-const Skill = model<ISkill>('Skill', skillSchema);
+const Skill = model<ISkill>("Skill", skillSchema);
 
 export default Skill;

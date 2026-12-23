@@ -1,5 +1,5 @@
-import { Schema, model, Document } from 'mongoose';
-import { Project as ProjectType } from 'shared';
+import { Schema, model, Document } from "mongoose";
+import { Project as ProjectType } from "@/shared/types";
 
 export interface IProject extends ProjectType, Document {}
 
@@ -9,7 +9,7 @@ const projectSchema = new Schema<IProject>(
     slug: { type: String, required: true, unique: true },
     shortDescription: { type: String, required: true },
     description: { type: String, required: true },
-    category: { type: String, enum: ['web', 'mobile', 'ai-iot'], required: true },
+    category: { type: String, enum: ["web", "mobile", "ai-iot"], required: true },
     technologies: [{ type: String, required: true }],
     githubUrl: { type: String },
     liveUrl: { type: String },
@@ -23,6 +23,6 @@ const projectSchema = new Schema<IProject>(
   { timestamps: true }
 );
 
-const Project = model<IProject>('Project', projectSchema);
+const Project = model<IProject>("Project", projectSchema);
 
 export default Project;
