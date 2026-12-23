@@ -1,27 +1,59 @@
-import MetaTag from './components/MetaTag';
-import React, { Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Layout from './components/layout/Layout';
-import { ThemeProvider } from './components/ui/ThemeProvider';
-import ProtectedRoute from './features/admin/ProtectedRoute';
+import MetaTag from "./components/MetaTag";
+import React, { Suspense } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Layout from "./components/layout/Layout";
+import { ThemeProvider } from "./components/ui/ThemeProvider";
+import ProtectedRoute from "./features/admin/ProtectedRoute";
 
 // Lazy-loaded page components
-const Home = React.lazy(() => import('./features/hero/Hero'));
-const AboutPage = React.lazy(() => import('./features/about/About'));
-const SkillsPage = React.lazy(() => import('./features/skills/Skills'));
-const ProjectsPage = React.lazy(() => import('./features/projects/Projects'));
-const ProjectDetail = React.lazy(() => import('./features/projects/ProjectDetail'));
-const CertificatesPage = React.lazy(() => import('./features/certificates/Certificates'));
-const ContactPage = React.lazy(() => import('./features/contact/Contact'));
+const Home = React.lazy(() => import("./features/hero/Hero"));
+const AboutPage = React.lazy(() => import("./features/about/About"));
+const SkillsPage = React.lazy(() => import("./features/skills/Skills"));
+const ProjectsPage = React.lazy(() => import("./features/projects/Projects"));
+const ProjectDetail = React.lazy(
+  () => import("./features/projects/ProjectDetail"),
+);
+const CertificatesPage = React.lazy(
+  () => import("./features/certificates/Certificates"),
+);
+const ContactPage = React.lazy(() => import("./features/contact/Contact"));
 
 // Lazy-loaded admin components
-const AdminLayout = React.lazy(() => import('./features/admin/placeholders').then(module => ({ default: module.AdminLayout })));
-const AdminLogin = React.lazy(() => import('./features/admin/placeholders').then(module => ({ default: module.AdminLogin })));
-const AdminProjects = React.lazy(() => import('./features/admin/placeholders').then(module => ({ default: module.AdminProjects })));
-const AdminSkills = React.lazy(() => import('./features/admin/placeholders').then(module => ({ default: module.AdminSkills })));
-const AdminCertificates = React.lazy(() => import('./features/admin/placeholders').then(module => ({ default: module.AdminCertificates })));
-const AdminMessages = React.lazy(() => import('./features/admin/placeholders').then(module => ({ default: module.AdminMessages })));
-const NotFound = React.lazy(() => import('./features/admin/placeholders').then(module => ({ default: module.NotFound })));
+const AdminLayout = React.lazy(() =>
+  import("./features/admin/placeholders").then((module) => ({
+    default: module.AdminLayout,
+  })),
+);
+const AdminLogin = React.lazy(() =>
+  import("./features/admin/placeholders").then((module) => ({
+    default: module.AdminLogin,
+  })),
+);
+const AdminProjects = React.lazy(() =>
+  import("./features/admin/placeholders").then((module) => ({
+    default: module.AdminProjects,
+  })),
+);
+const AdminSkills = React.lazy(() =>
+  import("./features/admin/placeholders").then((module) => ({
+    default: module.AdminSkills,
+  })),
+);
+const AdminCertificates = React.lazy(() =>
+  import("./features/admin/placeholders").then((module) => ({
+    default: module.AdminCertificates,
+  })),
+);
+const AdminMessages = React.lazy(() =>
+  import("./features/admin/placeholders").then((module) => ({
+    default: module.AdminMessages,
+  })),
+);
+const NotFound = React.lazy(() =>
+  import("./features/admin/placeholders").then((module) => ({
+    default: module.NotFound,
+  })),
+);
 
 const App = () => {
   return (
