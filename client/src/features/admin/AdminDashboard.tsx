@@ -13,6 +13,7 @@ interface DashboardStats {
 export const AdminDashboard = () => {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [seeding, setSeeding] = useState(false);
 
   useEffect(() => {
     loadStats();
@@ -25,6 +26,13 @@ export const AdminDashboard = () => {
       setStats(res.data);
     }
     setLoading(false);
+  };
+
+  const handleSeed = async () => {
+    setSeeding(true);
+    await api.post("/seed", {});
+    await loadStats();
+    setSeeding(false);
   };
 
   if (loading) {
@@ -42,9 +50,18 @@ export const AdminDashboard = () => {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold text-white">Dashboard Overview</h1>
-        <p className="text-gray-400 mt-1">Real-time portfolio statistics</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-white">Dashboard Overview</h1>
+          <p className="text-gray-400 mt-1">Real-time portfolio statistics</p>
+        </div>
+        <button
+          onClick={handleSeed}
+          disabled={seeding}
+          className="px-6 py-2 bg-gradient-to-r from-violet-500 to-pink-500 text-white font-semibold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+        >
+          {seeding ? "Seeding..." : "Seed Sample Data"}
+        </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
