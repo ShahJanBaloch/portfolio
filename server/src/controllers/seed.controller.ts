@@ -2,12 +2,24 @@ import { Request, Response } from "express";
 import Project from "../models/Project";
 import Skill from "../models/Skill";
 import Certificate from "../models/Certificate";
+import User from "../models/User";
+import bcrypt from "bcryptjs";
 
 export const seedDatabase = async (_req: Request, res: Response) => {
   try {
     await Project.deleteMany({});
     await Skill.deleteMany({});
     await Certificate.deleteMany({});
+    await User.deleteMany({});
+
+    const adminUsername = process.env.ADMIN_USERNAME || "admin";
+    const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+    const hashedPassword = await bcrypt.hash(adminPassword, 10);
+
+    const admin = await User.create({
+      username: adminUsername,
+      password: hashedPassword,
+    });
 
     const projects = await Project.insertMany([
       {
@@ -78,6 +90,7 @@ export const seedDatabase = async (_req: Request, res: Response) => {
       success: true,
       message: "Database seeded successfully",
       data: {
+        admin: admin.username,
         projects: projects.length,
         skills: skills.length,
         certificates: certificates.length,

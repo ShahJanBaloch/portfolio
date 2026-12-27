@@ -12,7 +12,7 @@ router.use("/projects", projectRoutes);
 router.use("/skills", skillRoutes);
 router.use("/certificates", certificateRoutes);
 router.use("/upload", uploadRoutes);
-router.use("/api", seedRoutes);
+router.use("/", seedRoutes);
 router.use(miscRoutes);
 
 export default router;
