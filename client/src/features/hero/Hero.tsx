@@ -4,6 +4,7 @@ import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { FiArrowUpRight, FiAward, FiBookOpen, FiCode } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import type { Certificate, Project } from "shared";
+import profileImage from "../../../../profile images/Shah Jan Profile Pic.jpg";
 import MetaTag from "../../components/MetaTag";
 
 const socialLinks = [
@@ -99,7 +100,7 @@ export const Hero = () => {
             <div className="relative aspect-square overflow-hidden rounded-full bg-amber-300 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.35)]">
               {profileImageAvailable ? (
                 <img
-                  src="/images/profile.jpg"
+                  src={profileImage}
                   alt="Portrait of Shah Jan"
                   className="h-full w-full object-cover"
                   onError={() => setProfileImageAvailable(false)}
