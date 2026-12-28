@@ -71,6 +71,10 @@ export const healthCheck = (_req: Request, res: Response) => {
   res.json({ message: "Health check OK" });
 };
 
+export const authCheck = (_req: Request, res: Response) => {
+  res.json({ success: true, message: "Authenticated", data: null });
+};
+
 export const getDashboardStats = async (_req: Request, res: Response) => {
   try {
     const stats = await miscService.getDashboardStats();

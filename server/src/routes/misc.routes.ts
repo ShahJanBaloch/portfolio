@@ -18,6 +18,7 @@ router.post("/auth/login", validate(adminLoginSchema), miscController.login);
 router.post("/auth/logout", miscController.logout);
 router.get("/messages", protect, miscController.getMessages);
 router.get("/health", miscController.healthCheck);
+router.get("/auth/check", protect, miscController.authCheck);
 router.get("/stats", protect, miscController.getDashboardStats);
 
 export default router;
