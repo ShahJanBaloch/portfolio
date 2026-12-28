@@ -1,71 +1,83 @@
 import { Link } from "react-router-dom";
-import { FiGithub, FiArrowUp } from "react-icons/fi";
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { FiArrowUp } from "react-icons/fi";
 
-const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/shah-jan44/",
+    icon: FaLinkedinIn,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/ShahJanBaloch",
+    icon: FaGithub,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/923221636023",
+    icon: FaWhatsapp,
+  },
+];
 
-  return (
-    <footer className="bg-secondary/50">
-      <div className="container mx-auto px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between md:flex-row">
-          <div className="text-center md:text-left">
-            <h3 className="font-heading text-lg font-bold">Shah Jan</h3>
-            <p className="text-sm text-muted-foreground">Full-Stack Engineer</p>
-          </div>
-          <div className="mt-4 flex gap-6 md:mt-0">
-            <Link
-              to="/"
-              className="text-muted-foreground hover:text-foreground"
-            >
-              Home
-            </Link>
-            <Link
-              to="/about"
-              className="text-muted-foreground hover:text-foreground"
-            >
-              About
-            </Link>
-            <Link
-              to="/projects"
-              className="text-muted-foreground hover:text-foreground"
-            >
-              Projects
-            </Link>
-            <Link
-              to="/contact"
-              className="text-muted-foreground hover:text-foreground"
-            >
-              Contact
-            </Link>
-          </div>
-          <div className="mt-4 flex gap-6 md:mt-0">
+const Footer = () => (
+  <footer className="mt-auto border-t border-slate-200 bg-white">
+    <div className="container mx-auto flex flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+      <div>
+        <Link
+          to="/"
+          className="font-heading text-lg font-bold tracking-tight text-slate-950"
+        >
+          Shah Jan
+        </Link>
+        <p className="mt-1 text-sm text-slate-500">
+          Building thoughtful digital experiences.
+        </p>
+      </div>
+
+      <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Footer navigation">
+        <a href="/#education" className="text-slate-600 hover:text-blue-700">
+          Education
+        </a>
+        <a href="/#projects" className="text-slate-600 hover:text-blue-700">
+          Projects
+        </a>
+        <a href="/#awards" className="text-slate-600 hover:text-blue-700">
+          Awards
+        </a>
+        <Link to="/contact" className="text-slate-600 hover:text-blue-700">
+          Contact
+        </Link>
+      </nav>
+
+      <div className="flex items-center justify-between gap-5 md:justify-end">
+        <div className="flex gap-3">
+          {socialLinks.map(({ label, href, icon: Icon }) => (
             <a
-              href="https://github.com/ShahJanBaloch"
+              key={label}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground"
+              aria-label={label}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700"
             >
-              <FiGithub className="h-6 w-6" />
+              <Icon aria-hidden="true" />
             </a>
-            {/* LinkedIn will be added once verified */}
-          </div>
+          ))}
         </div>
-        <div className="mt-8 flex flex-col items-center justify-between border-t border-border pt-8 sm:flex-row">
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Shah Jan. All rights reserved.
-          </p>
-          <button
-            onClick={scrollToTop}
-            className="mt-4 inline-flex items-center gap-2 text-muted-foreground hover:text-foreground sm:mt-0"
-          >
-            Back to top <FiArrowUp />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-blue-700"
+        >
+          Top <FiArrowUp aria-hidden="true" />
+        </button>
       </div>
-    </footer>
-  );
-};
+    </div>
+    <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-500">
+      © {new Date().getFullYear()} Shah Jan
+    </div>
+  </footer>
+);
 
 export default Footer;

@@ -1,106 +1,65 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import { ThemeToggle } from "../ui/ThemeToggle";
-import { useScrambleText } from "../../hooks/useScrambleText";
 
 const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Skills", path: "/skills" },
-  { name: "Projects", path: "/projects" },
-  { name: "Certificates", path: "/certificates" },
-  { name: "Contact", path: "/contact" },
+  { name: "Home", href: "/" },
+  { name: "Education", href: "/#education" },
+  { name: "Projects", href: "/#projects" },
+  { name: "Awards", href: "/#awards" },
+  { name: "Contact", href: "/contact" },
 ];
-
-const ScrambledNavLink = ({
-  link,
-  isActive,
-}: {
-  link: { name: string; path: string };
-  isActive: boolean;
-}) => {
-  const { displayText, handlers } = useScrambleText(link.name);
-
-  return (
-    <NavLink
-      to={link.path}
-      className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-        isActive
-          ? "bg-primary text-primary-foreground"
-          : "text-foreground hover:bg-accent hover:text-accent-foreground"
-      }`}
-      aria-label={link.name}
-      {...handlers}
-    >
-      {displayText}
-    </NavLink>
-  );
-};
-
-const MobileScrambledNavLink = ({
-  link,
-  isActive,
-  onClick,
-}: {
-  link: { name: string; path: string };
-  isActive: boolean;
-  onClick: () => void;
-}) => {
-  const { displayText, handlers } = useScrambleText(link.name);
-
-  return (
-    <NavLink
-      to={link.path}
-      onClick={onClick}
-      className={`block rounded-md px-3 py-2 text-base font-medium transition-colors ${
-        isActive
-          ? "bg-primary text-primary-foreground"
-          : "text-foreground hover:bg-accent hover:text-accent-foreground"
-      }`}
-      aria-label={link.name}
-      {...handlers}
-    >
-      {displayText}
-    </NavLink>
-  );
-};
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+
+  const linkClass = (href: string) =>
+    `rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+      (href === "/" && location.pathname === "/") ||
+      (href === "/contact" && location.pathname === "/contact")
+        ? "bg-blue-50 text-blue-800"
+        : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+    }`;
 
   return (
-    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <div className="flex-shrink-0">
-            <NavLink to="/" className="font-heading text-2xl font-bold">
-              Shah Jan
-            </NavLink>
-          </div>
+        <div className="flex h-[4.5rem] items-center justify-between">
+          <Link
+            to="/"
+            className="flex items-center gap-2 font-heading text-lg font-bold tracking-tight text-slate-950"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-700 text-sm text-white">
+              SJ
+            </span>
+            Shah Jan
+          </Link>
 
-          <div className="hidden md:block">
-            <nav className="flex items-center space-x-4">
-              {navLinks.map((link) => (
-                <ScrambledNavLink
-                  key={link.name}
-                  link={link}
-                  isActive={false}
-                />
-              ))}
-              <ThemeToggle />
-            </nav>
-          </div>
-          <div className="-mr-2 flex md:hidden">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+            {navLinks.map((link) => (
+              <a key={link.name} href={link.href} className={linkClass(link.href)}>
+                {link.name}
+              </a>
+            ))}
+            <ThemeToggle />
+          </nav>
+
+          <div className="flex items-center gap-2 md:hidden">
+            <ThemeToggle />
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center rounded-md p-2 text-foreground hover:bg-accent focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+              aria-label={isOpen ? "Close main menu" : "Open main menu"}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
             >
-              <span className="sr-only">Open main menu</span>
               {isOpen ? (
-                <FiX className="block h-6 w-6" />
+                <FiX className="h-5 w-5" aria-hidden="true" />
               ) : (
-                <FiMenu className="block h-6 w-6" />
+                <FiMenu className="h-5 w-5" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -108,18 +67,24 @@ const Header = () => {
       </div>
 
       {isOpen && (
-        <div className="md:hidden">
-          <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
+        <nav
+          id="mobile-navigation"
+          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+          aria-label="Mobile navigation"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {navLinks.map((link) => (
-              <MobileScrambledNavLink
+              <a
                 key={link.name}
-                link={link}
-                isActive={false}
+                href={link.href}
                 onClick={() => setIsOpen(false)}
-              />
+                className={linkClass(link.href)}
+              >
+                {link.name}
+              </a>
             ))}
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

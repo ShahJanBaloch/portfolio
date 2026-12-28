@@ -1,90 +1,355 @@
-import { motion } from "framer-motion";
-import { FiArrowRight, FiDownload, FiGithub } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { FiArrowUpRight, FiAward, FiBookOpen, FiCode } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import type { Certificate, Project } from "shared";
 import MetaTag from "../../components/MetaTag";
-import { useTypewriter } from "../../hooks/useTypewriter";
 
-const titles = ["Full-Stack Engineer", "Flutter Developer", "AI Integrator"];
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/shah-jan44/",
+    icon: FaLinkedinIn,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/ShahJanBaloch",
+    icon: FaGithub,
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/923221636023",
+    icon: FaWhatsapp,
+  },
+];
 
-const Hero = () => {
-  const { displayText } = useTypewriter(titles, {
-    typingSpeed: 80,
-    deletingSpeed: 40,
-    pauseDuration: 2000,
-  });
+const SectionHeading = ({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) => (
+  <div className="mb-10 max-w-2xl">
+    <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
+      {eyebrow}
+    </p>
+    <h2 className="font-heading text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+      {title}
+    </h2>
+    <p className="mt-3 leading-7 text-slate-600">{description}</p>
+  </div>
+);
+
+export const Hero = () => {
+  const [profileImageAvailable, setProfileImageAvailable] = useState(true);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [certificates, setCertificates] = useState<Certificate[]>([]);
+  const [projectsLoading, setProjectsLoading] = useState(true);
+  const [certificatesLoading, setCertificatesLoading] = useState(true);
+  const [projectsError, setProjectsError] = useState(false);
+  const [certificatesError, setCertificatesError] = useState(false);
+
+  useEffect(() => {
+    axios
+      .get("/api/projects")
+      .then((response) => {
+        setProjects((response.data.data as Project[]).slice(0, 3));
+      })
+      .catch(() => setProjectsError(true))
+      .finally(() => setProjectsLoading(false));
+
+    axios
+      .get("/api/certificates")
+      .then((response) => {
+        setCertificates((response.data.data as Certificate[]).slice(0, 3));
+      })
+      .catch(() => setCertificatesError(true))
+      .finally(() => setCertificatesLoading(false));
+  }, []);
 
   return (
     <>
       <MetaTag
-        title="Shah Jan - Full-Stack Engineer"
-        description="Shah Jan is a full-stack engineer, Flutter developer, and AI integrator."
-        keywords="full-stack, flutter, ai, engineer, developer"
+        title="Shah Jan | Full-Stack Developer"
+        description="Meet Shah Jan, a full-stack developer and Computer Science student at the University of Turbat."
+        keywords="Shah Jan, full-stack developer, Flutter, portfolio"
       />
-      <section className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden text-center">
-        <div className="bg-grid-pattern absolute inset-0 opacity-5" />
-        <motion.div
-          className="absolute inset-0 opacity-10"
-          animate={{ y: [0, -20, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <div className="absolute left-1/4 top-1/4 h-64 w-64 rounded-full bg-cyan-500 blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 h-64 w-64 rounded-full bg-violet-500 blur-3xl" />
-        </motion.div>
-        <div className="relative z-10">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="animate-gradient bg-gradient-to-r from-cyan-400 via-violet-500 to-cyan-400 bg-[length:200%_auto] bg-clip-text pb-4 font-heading text-5xl font-bold text-transparent md:text-7xl"
-          >
-            Shah Jan
-          </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-4 h-8 text-lg font-medium text-foreground md:text-2xl"
-          >
-            <span>{displayText}</span>
-            <span className="animate-blink ml-1 inline-block w-0.5 bg-foreground" />
-          </motion.div>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mx-auto mt-6 max-w-2xl text-muted-foreground"
-          >
-            A passionate and creative developer focused on building beautiful
-            and functional applications.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="mt-8 flex flex-wrap justify-center gap-4"
-          >
-            <Link
-              to="/projects"
-              className="inline-flex items-center justify-center rounded-md border border-transparent bg-primary px-6 py-3 text-base font-medium text-primary-foreground transition-all duration-300 hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+      <section
+        id="home"
+        className="scroll-mt-24 py-12 sm:py-20 lg:py-24"
+        aria-labelledby="home-title"
+      >
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
+          <div className="relative mx-auto w-full max-w-[19rem] sm:max-w-[22rem]">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 rounded-full border border-dashed border-blue-200"
+            />
+            <div className="relative aspect-square overflow-hidden rounded-full bg-amber-300 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.35)]">
+              {profileImageAvailable ? (
+                <img
+                  src="/images/profile.jpg"
+                  alt="Portrait of Shah Jan"
+                  className="h-full w-full object-cover"
+                  onError={() => setProfileImageAvailable(false)}
+                />
+              ) : (
+                <div
+                  className="flex h-full w-full items-center justify-center font-heading text-7xl font-bold text-slate-950"
+                  role="img"
+                  aria-label="Profile photo placeholder for Shah Jan"
+                >
+                  SJ
+                </div>
+              )}
+            </div>
+            <div className="absolute -bottom-3 right-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm sm:right-0">
+              Turbat, Pakistan
+            </div>
+          </div>
+
+          <div className="text-center md:text-left">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              Developer · Builder · Learner
+            </p>
+            <h1
+              id="home-title"
+              className="font-heading text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl"
             >
-              View Projects <FiArrowRight className="ml-2" />
-            </Link>
-            <a
-              href="#"
-              className="inline-flex items-center justify-center rounded-md border border-border bg-secondary px-6 py-3 text-base font-medium text-foreground transition-all duration-300 hover:bg-secondary/90 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2"
-            >
-              Download CV <FiDownload className="ml-2" />
-            </a>
-            <a
-              href="https://github.com/ShahJanBaloch"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-md border border-border bg-secondary px-6 py-3 text-base font-medium text-foreground transition-all duration-300 hover:bg-secondary/90 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2"
-            >
-              <FiGithub className="mr-2" /> GitHub
-            </a>
-          </motion.div>
+              Hi, I’m Shah Jan.
+            </h1>
+            <h2 className="mt-4 font-heading text-xl font-semibold text-blue-700 sm:text-2xl">
+              Full-Stack Developer &amp; Computer Science Student
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600 md:mx-0">
+              I build useful web and mobile experiences with thoughtful
+              details, clean interfaces, and a curiosity for what technology
+              can make possible.
+            </p>
+
+            <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+              >
+                Explore my work <FiArrowUpRight aria-hidden="true" />
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+              >
+                Get in touch
+              </Link>
+            </div>
+
+            <div className="mt-8 flex justify-center gap-3 md:justify-start">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+                >
+                  <Icon aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="education"
+        className="scroll-mt-24 border-t border-slate-200 py-16 sm:py-20"
+        aria-labelledby="education-title"
+      >
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            eyebrow="01 / Education"
+            title="A foundation for what’s next."
+            description="Learning the principles behind the software I build."
+          />
+          <article className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:p-8">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-blue-700">
+              <FiBookOpen aria-hidden="true" />
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-semibold text-blue-700">
+                2021 — Present
+              </p>
+              <h3
+                id="education-title"
+                className="mt-1 font-heading text-xl font-bold text-slate-950"
+              >
+                BS in Computer Science
+              </h3>
+              <p className="mt-1 text-slate-600">University of Turbat</p>
+            </div>
+            <span className="w-fit rounded-full bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-600">
+              Turbat, Pakistan
+            </span>
+          </article>
+        </div>
+      </section>
+
+      <section
+        id="projects"
+        className="scroll-mt-24 border-t border-slate-200 py-16 sm:py-20"
+        aria-labelledby="projects-title"
+      >
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            eyebrow="02 / Selected work"
+            title="A few things I’ve built."
+            description="A growing collection of web, mobile, and technology projects."
+          />
+          <h2 id="projects-title" className="sr-only">
+            Selected projects
+          </h2>
+          {projectsLoading ? (
+            <p className="text-sm text-slate-500" role="status">
+              Loading projects…
+            </p>
+          ) : projectsError ? (
+            <p className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800" role="alert">
+              Projects couldn’t be loaded right now. Please try again later or
+              visit the <Link className="font-semibold underline" to="/projects">projects page</Link>.
+            </p>
+          ) : projects.length > 0 ? (
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project, index) => (
+                <article
+                  key={project._id}
+                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-slate-200/60"
+                >
+                  <div className="mb-6 flex items-center justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-lg font-bold text-amber-700">
+                      <FiCode aria-hidden="true" />
+                    </span>
+                    <span className="text-sm font-medium tabular-nums text-slate-400">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
+                    {project.category.replace("-", " / ")}
+                  </p>
+                  <h3 className="mt-2 font-heading text-xl font-bold text-slate-950">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                    {project.shortDescription}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.technologies.slice(0, 3).map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                  <Link
+                    to={`/projects/${project.slug}`}
+                    className="mt-6 inline-flex w-fit items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900"
+                  >
+                    Project details <FiArrowUpRight aria-hidden="true" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+              <p className="font-medium text-slate-800">
+                New work is on the way.
+              </p>
+              <p className="mt-1 text-sm text-slate-500">
+                Visit the projects page to see the full portfolio.
+              </p>
+              <Link
+                to="/projects"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900"
+              >
+                Browse projects <FiArrowUpRight aria-hidden="true" />
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section
+        id="awards"
+        className="scroll-mt-24 border-t border-slate-200 py-16 sm:py-20"
+        aria-labelledby="awards-title"
+      >
+        <div className="mx-auto max-w-6xl">
+          <SectionHeading
+            eyebrow="03 / Recognition"
+            title="Awards & certificates."
+            description="Milestones and learning worth sharing."
+          />
+          <h2 id="awards-title" className="sr-only">
+            Awards and certificates
+          </h2>
+          {certificatesLoading ? (
+            <p className="text-sm text-slate-500" role="status">
+              Loading certificates…
+            </p>
+          ) : certificatesError ? (
+            <p className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800" role="alert">
+              Certificates couldn’t be loaded right now. Please try again later
+              or visit the <Link className="font-semibold underline" to="/certificates">certificates page</Link>.
+            </p>
+          ) : certificates.length > 0 ? (
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {certificates.map((certificate) => (
+                <article
+                  key={certificate._id}
+                  className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-xl text-amber-700">
+                    <FiAward aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-heading font-bold text-slate-950">
+                      {certificate.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-600">
+                      {certificate.issuer}
+                    </p>
+                    <p className="mt-2 text-xs text-slate-500">
+                      {certificate.date}
+                    </p>
+                    <a
+                      href={certificate.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900"
+                    >
+                      View certificate <FiArrowUpRight aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+              <p className="font-medium text-slate-800">
+                Achievements will appear here soon.
+              </p>
+              <p className="mt-1 text-sm text-slate-500">
+                Check back for new certificates and awards.
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </>
