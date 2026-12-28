@@ -50,7 +50,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const checkAuth = useCallback(async () => {
     setIsLoading(true);
     try {
-      const res = await fetch("/api/health", { credentials: "include" });
+      const res = await fetch("/api/auth/check", { credentials: "include" });
       const isAuth = res.ok;
       setIsAuthenticated(isAuth);
       setIsLoading(false);
