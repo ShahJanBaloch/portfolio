@@ -134,9 +134,9 @@ export const Hero = () => {
               Full-Stack Developer &amp; Computer Science Student
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600 md:mx-0">
-              I build useful web and mobile experiences with thoughtful
-              details, clean interfaces, and a curiosity for what technology
-              can make possible.
+              I build useful web and mobile experiences with thoughtful details,
+              clean interfaces, and a curiosity for what technology can make
+              possible.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
@@ -225,9 +225,16 @@ export const Hero = () => {
               Loading projects…
             </p>
           ) : projectsError ? (
-            <p className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800" role="alert">
+            <p
+              className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800"
+              role="alert"
+            >
               Projects couldn’t be loaded right now. Please try again later or
-              visit the <Link className="font-semibold underline" to="/projects">projects page</Link>.
+              visit the{" "}
+              <Link className="font-semibold underline" to="/projects">
+                projects page
+              </Link>
+              .
             </p>
           ) : projects.length > 0 ? (
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -254,14 +261,16 @@ export const Hero = () => {
                     {project.shortDescription}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    {project.technologies.slice(0, 3).map((technology) => (
-                      <span
-                        key={technology}
-                        className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600"
-                      >
-                        {technology}
-                      </span>
-                    ))}
+                    {project.technologies
+                      .slice(0, 3)
+                      .map((technology: string) => (
+                        <span
+                          key={technology}
+                          className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600"
+                        >
+                          {technology}
+                        </span>
+                      ))}
                   </div>
                   <Link
                     to={`/projects/${project.slug}`}
@@ -310,9 +319,16 @@ export const Hero = () => {
               Loading certificates…
             </p>
           ) : certificatesError ? (
-            <p className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800" role="alert">
+            <p
+              className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800"
+              role="alert"
+            >
               Certificates couldn’t be loaded right now. Please try again later
-              or visit the <Link className="font-semibold underline" to="/certificates">certificates page</Link>.
+              or visit the{" "}
+              <Link className="font-semibold underline" to="/certificates">
+                certificates page
+              </Link>
+              .
             </p>
           ) : certificates.length > 0 ? (
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

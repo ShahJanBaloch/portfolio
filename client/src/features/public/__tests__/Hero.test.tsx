@@ -8,7 +8,7 @@ describe("Hero", () => {
     render(
       <BrowserRouter>
         <Hero />
-      </BrowserRouter>
+      </BrowserRouter>,
     );
     expect(
       screen.getByRole("heading", { level: 1, name: /Shah Jan/i }),
@@ -19,7 +19,7 @@ describe("Hero", () => {
     render(
       <BrowserRouter>
         <Hero />
-      </BrowserRouter>
+      </BrowserRouter>,
     );
     expect(
       screen.getByRole("heading", { name: "BS in Computer Science" }),

@@ -35,7 +35,10 @@ const Footer = () => (
         </p>
       </div>
 
-      <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Footer navigation">
+      <nav
+        className="flex flex-wrap gap-x-5 gap-y-2 text-sm"
+        aria-label="Footer navigation"
+      >
         <a href="/#education" className="text-slate-600 hover:text-blue-700">
           Education
         </a>

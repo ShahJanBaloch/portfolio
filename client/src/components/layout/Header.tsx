@@ -37,9 +37,16 @@ const Header = () => {
             Shah Jan
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+          <nav
+            className="hidden items-center gap-1 md:flex"
+            aria-label="Main navigation"
+          >
             {navLinks.map((link) => (
-              <a key={link.name} href={link.href} className={linkClass(link.href)}>
+              <a
+                key={link.name}
+                href={link.href}
+                className={linkClass(link.href)}
+              >
                 {link.name}
               </a>
             ))}
