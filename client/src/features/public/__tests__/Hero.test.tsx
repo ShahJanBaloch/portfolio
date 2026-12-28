@@ -10,16 +10,29 @@ describe("Hero", () => {
         <Hero />
       </BrowserRouter>
     );
-    expect(screen.getByText(/Shah Jan/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Shah Jan/i }),
+    ).toBeInTheDocument();
   });
 
-  it("has navigation links", () => {
+  it("shows the requested homepage sections", () => {
     render(
       <BrowserRouter>
         <Hero />
       </BrowserRouter>
     );
-    const links = screen.getAllByRole("link");
-    expect(links.length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("heading", { name: "BS in Computer Science" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "A few things I’ve built." }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Awards & certificates." }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+      "href",
+      "https://www.linkedin.com/in/shah-jan44/",
+    );
   });
 });

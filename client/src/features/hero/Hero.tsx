@@ -55,17 +55,23 @@ export const Hero = () => {
 
   useEffect(() => {
     axios
-      .get("/api/projects")
+      .get<{ data: Project[] | null }>("/api/projects")
       .then((response) => {
-        setProjects((response.data.data as Project[]).slice(0, 3));
+        if (!Array.isArray(response.data.data)) {
+          throw new Error("Projects response did not contain a list");
+        }
+        setProjects(response.data.data.slice(0, 3));
       })
       .catch(() => setProjectsError(true))
       .finally(() => setProjectsLoading(false));
 
     axios
-      .get("/api/certificates")
+      .get<{ data: Certificate[] | null }>("/api/certificates")
       .then((response) => {
-        setCertificates((response.data.data as Certificate[]).slice(0, 3));
+        if (!Array.isArray(response.data.data)) {
+          throw new Error("Certificates response did not contain a list");
+        }
+        setCertificates(response.data.data.slice(0, 3));
       })
       .catch(() => setCertificatesError(true))
       .finally(() => setCertificatesLoading(false));
