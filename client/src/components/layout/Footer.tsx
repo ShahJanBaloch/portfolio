@@ -31,7 +31,7 @@ const Footer = () => (
           Shah Jan
         </Link>
         <p className="mt-1 text-sm text-slate-500">
-          Building thoughtful digital experiences.
+          Full-Stack, Mobile & AI Engineer. Building thoughtful digital experiences.
         </p>
       </div>
 
@@ -39,15 +39,21 @@ const Footer = () => (
         className="flex flex-wrap gap-x-5 gap-y-2 text-sm"
         aria-label="Footer navigation"
       >
-        <a href="/#education" className="text-slate-600 hover:text-blue-700">
-          Education
-        </a>
-        <a href="/#projects" className="text-slate-600 hover:text-blue-700">
+        <Link to="/" className="text-slate-600 hover:text-blue-700">
+          Home
+        </Link>
+        <Link to="/about" className="text-slate-600 hover:text-blue-700">
+          About
+        </Link>
+        <Link to="/skills" className="text-slate-600 hover:text-blue-700">
+          Skills
+        </Link>
+        <Link to="/projects" className="text-slate-600 hover:text-blue-700">
           Projects
-        </a>
-        <a href="/#awards" className="text-slate-600 hover:text-blue-700">
-          Awards
-        </a>
+        </Link>
+        <Link to="/certificates" className="text-slate-600 hover:text-blue-700">
+          Certificates
+        </Link>
         <Link to="/contact" className="text-slate-600 hover:text-blue-700">
           Contact
         </Link>
@@ -78,7 +84,7 @@ const Footer = () => (
       </div>
     </div>
     <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-500">
-      © {new Date().getFullYear()} Shah Jan
+      © {new Date().getFullYear()} Shah Jan — Full-Stack, Mobile & AI Engineer
     </div>
   </footer>
 );

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
@@ -16,10 +17,16 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
+  const isActive = (href: string) => {
+    if (href === "/") {
+      return location.pathname === "/";
+    }
+    return location.pathname.startsWith(href);
+  };
+
   const linkClass = (href: string) =>
     `rounded-full px-3 py-2 text-sm font-medium transition-colors ${
-      (href === "/" && location.pathname === "/") ||
-      (href === "/contact" && location.pathname === "/contact")
+      isActive(href)
         ? "bg-blue-50 text-blue-800"
         : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
     }`;
@@ -43,13 +50,13 @@ const Header = () => {
             aria-label="Main navigation"
           >
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
                 className={linkClass(link.href)}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
             <ThemeToggle />
           </nav>
@@ -82,14 +89,14 @@ const Header = () => {
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
                 onClick={() => setIsOpen(false)}
                 className={linkClass(link.href)}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </div>
         </nav>
