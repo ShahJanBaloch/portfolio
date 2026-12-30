@@ -1,7 +1,10 @@
 import { Schema, model, Document } from "mongoose";
-import { Skill as SkillType } from "shared";
 
-export interface ISkill extends SkillType, Document {}
+export interface ISkill extends Document {
+  name: string;
+  category: "frontend" | "backend" | "mobile" | "data" | "ai" | "tools";
+  published?: boolean;
+}
 
 const skillSchema = new Schema(
   {
@@ -11,6 +14,7 @@ const skillSchema = new Schema(
       enum: ["frontend", "backend", "mobile", "data", "ai", "tools"],
       required: true,
     },
+    published: { type: Boolean, default: true },
   },
   { timestamps: true },
 );

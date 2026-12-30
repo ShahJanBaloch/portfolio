@@ -1,7 +1,9 @@
 import { Schema, model, Document } from "mongoose";
-import { Admin as AdminType } from "shared";
 
-export interface IAdmin extends AdminType, Document {}
+export interface IAdmin extends Document {
+  username: string;
+  password: string;
+}
 
 const adminSchema = new Schema(
   {

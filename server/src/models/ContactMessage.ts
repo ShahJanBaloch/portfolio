@@ -1,7 +1,12 @@
 import { Schema, model, Document } from "mongoose";
-import { ContactMessage as ContactMessageType } from "shared";
 
-export interface IContactMessage extends ContactMessageType, Document {}
+export interface IContactMessage extends Document {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  date: string;
+}
 
 const contactMessageSchema = new Schema(
   {

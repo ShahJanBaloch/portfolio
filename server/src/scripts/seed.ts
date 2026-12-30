@@ -5,7 +5,7 @@ import connectDB from "../config/database";
 import Project from "../models/Project";
 import Skill from "../models/Skill";
 import Admin from "../models/Admin";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 
 const projects = [
   {

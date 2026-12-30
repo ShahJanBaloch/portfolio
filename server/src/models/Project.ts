@@ -1,7 +1,21 @@
 import { Schema, model, Document } from "mongoose";
-import { Project as ProjectType } from "shared";
 
-export interface IProject extends ProjectType, Document {}
+export interface IProject extends Document {
+  title: string;
+  slug: string;
+  shortDescription: string;
+  description: string;
+  category: "web" | "mobile" | "ai-iot";
+  technologies: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+  thumbnail?: string;
+  problem?: string;
+  solution?: string;
+  features?: string[];
+  featured?: boolean;
+  published?: boolean;
+}
 
 const projectSchema = new Schema(
   {
