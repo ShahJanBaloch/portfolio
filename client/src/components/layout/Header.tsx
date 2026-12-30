@@ -5,9 +5,10 @@ import { ThemeToggle } from "../ui/ThemeToggle";
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Education", href: "/#education" },
-  { name: "Projects", href: "/#projects" },
-  { name: "Awards", href: "/#awards" },
+  { name: "About", href: "/about" },
+  { name: "Skills", href: "/skills" },
+  { name: "Projects", href: "/projects" },
+  { name: "Certificates", href: "/certificates" },
   { name: "Contact", href: "/contact" },
 ];
 
