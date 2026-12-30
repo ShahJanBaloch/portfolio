@@ -108,7 +108,7 @@ export const seedDatabase = async (_req: Request, res: Response) => {
       success: true,
       message: "Database seeded successfully",
       data: {
-        admin: (admin as { username: string }).username,
+        admin: admin.get("username"),
         projects: projects.length,
         skills: skills.length,
         certificates: certificates.length,
