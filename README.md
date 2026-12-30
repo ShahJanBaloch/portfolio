@@ -2,187 +2,245 @@
 
 A full-stack portfolio website built with React, TypeScript, Node.js, Express, and MongoDB.
 
-## Technology Stack
+## 🚀 Technology Stack
 
-- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Framer Motion
-- **Backend**: Node.js, Express, TypeScript, MongoDB, Mongoose
-- **Authentication**: JWT with HTTP-only cookies
-- **Validation**: Zod
-- **Forms**: React Hook Form
-- **Icons**: Lucide React
-- **Styling**: Tailwind CSS with animations
+**Frontend:**
+- React 18 + TypeScript
+- Vite (build tool)
+- Tailwind CSS + shadcn/ui
+- Framer Motion (animations)
+- React Router (navigation)
+- React Hook Form + Zod (validation)
 
-## Architecture
+**Backend:**
+- Node.js + Express + TypeScript
+- MongoDB + Mongoose
+- JWT Authentication
+- Zod Validation
+- Helmet (security)
+- Rate Limiting
 
-- **Client**: Single Page Application (SPA) with React Router
-- **Server**: RESTful API with Express
-- **Database**: MongoDB with Mongoose ODM
-- **Admin**: Protected routes with JWT authentication
-- **Public**: SEO-optimized public portfolio pages
+**Infrastructure:**
+- MongoDB Atlas (database)
+- Cloudinary (image storage)
+- Vercel (frontend hosting)
+- Render (backend hosting)
 
-## Prerequisites
+## 🏗️ Architecture
+
+```
+┌─────────────┐     ┌─────────────┐     ┌──────────────┐
+│   Vercel    │────▶│   Render    │────▶│  MongoDB     │
+│  (Frontend) │     │  (Backend)  │     │    Atlas     │
+└─────────────┘     └─────────────┘     └──────────────┘
+                           │
+                    ┌──────┴──────┐
+                    ▼              ▼
+              Cloudinary        SMTP Email
+              (Images)        (Contact Form)
+```
+
+## 📋 Prerequisites
 
 - Node.js 18+
-- MongoDB (local or Atlas)
-- npm or yarn
+- npm 9+
+- MongoDB Atlas account
+- Vercel account (for frontend deployment)
+- Render account (for backend deployment)
 
-## Local Setup
+## 🛠️ Local Setup
 
+1. **Clone the repository**
 ```bash
-# Clone the repository
 git clone <repository-url>
 cd Portfolio
-
-# Install dependencies
-cd client && npm install
-cd ../server && npm install
-
-# Set up environment variables
-cp .env.example .env
-# Edit .env with your configuration
 ```
 
-## Environment Variables
-
+2. **Install dependencies**
 ```bash
-# Server Configuration
-PORT=3001
-NODE_ENV=development
-
-# Client Configuration
-CLIENT_URL=http://localhost:5173
-
-# Database
-MONGODB_URI=mongodb://localhost:27017/portfolio
-
-# Security
-JWT_SECRET=your_secure_jwt_secret_here
-JWT_EXPIRES_IN=7d
-COOKIE_NAME=jwt
-
-# Email
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_USER=your_email
-SMTP_PASS=your_password
-CONTACT_EMAIL=contact@example.com
-
-# Cloudinary
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
+npm run install:all
 ```
 
-## Database Setup
+3. **Configure environment variables**
 
-1. Start MongoDB locally or create a MongoDB Atlas cluster
-2. Set MONGODB_URI in your .env file
-3. The server will auto-connect on startup
-
-## Seed Instructions
-
-1. Start the backend server
-2. Log in to admin panel at `/admin/login`
-3. Go to Dashboard → Click "Seed Sample Data" button
-4. This will populate the database with sample projects, skills, and certificates
-
-## Development Commands
-
+Copy `.env.example` to `server/.env` and fill in values:
 ```bash
-# Start client dev server (port 5173)
-cd client && npm run dev
-
-# Start server dev server (port 3001)
-cd server && npm run dev
-
-# Run type checks
-cd client && npm run typecheck
-cd server && npm run typecheck
-
-# Run linting
-cd client && npm run lint
-cd server && npm run lint
+cp .env.example server/.env
 ```
 
-## Testing Commands
+4. **Start development servers**
+```bash
+npm run dev
+```
+
+This will start:
+- Frontend: http://localhost:5173
+- Backend: http://localhost:3001
+
+## 🔐 Environment Variables
+
+### Server (`server/.env`)
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `PORT` | Server port (default: 3001) | No |
+| `NODE_ENV` | `development` or `production` | Yes |
+| `CLIENT_URL` | Frontend URL (CORS origin) | Yes |
+| `MONGODB_URI` | MongoDB Atlas connection string | Yes |
+| `JWT_SECRET` | Random 64-char string for JWT signing | Yes |
+| `JWT_EXPIRES_IN` | JWT expiration (e.g., `7d`) | Yes |
+| `COOKIE_NAME` | Cookie name for auth | Yes |
+| `ADMIN_USERNAME` | Admin panel username | Yes |
+| `ADMIN_PASSWORD` | Admin panel password | Yes |
+| `SMTP_HOST` | SMTP server for contact form | No |
+| `SMTP_PORT` | SMTP port | No |
+| `SMTP_USER` | SMTP username | No |
+| `SMTP_PASS` | SMTP password | No |
+| `CONTACTEMAIL` | Email to receive contact messages | No |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name | No |
+| `CLOUDINARY_API_KEY` | Cloudinary API key | No |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret | No |
+
+## 🗄️ Database Setup
+
+1. **Create MongoDB Atlas cluster**
+   - Go to https://cloud.mongodb.com
+   - Create a free M0 cluster
+   - Set IP whitelist to `0.0.0.0/0`
+   - Create database user
+
+2. **Seed database**
+   ```bash
+   curl http://localhost:3001/api/seed
+   ```
+   This will create sample projects, skills, certificates, and the admin user.
+
+## 📝 Development Commands
 
 ```bash
-# Run frontend tests
-cd client && npm run test
+# Start both frontend and backend
+npm run dev
+
+# Start only frontend
+npm run dev:client
+
+# Start only backend
+npm run dev:server
+
+# Build for production
+npm run build
+
+# Type checking
+npm run typecheck
+
+# Linting
+npm run lint
+```
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+npm run test
 
 # Run backend tests
-cd server && npm run test
+cd server && npm test
 
-# Run tests in watch mode
-cd client && npm run test:watch
-cd server && npm run test:watch
+# Run frontend tests
+cd client && npm test
 ```
 
-## Build Commands
+## 🚢 Deployment
 
-```bash
-# Build frontend for production
-cd client && npm run build
-
-# Build backend for production
-cd server && npm run build
-```
-
-## Vercel Deployment (Frontend)
+### Frontend (Vercel)
 
 1. Push code to GitHub/GitLab
 2. Connect repository to Vercel
-3. Set environment variables:
-   - VITE_API_URL=https://your-render-app.onrender.com/api
+3. Configure environment variables:
+   - `VITE_API_URL`: Backend API URL (e.g., `https://your-backend.onrender.com`)
 4. Deploy - Vercel will auto-detect Vite configuration
 
-## Render Deployment (Backend)
+**Vercel Settings:**
+- Framework Preset: `Vite`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Install Command: `npm install`
 
-1. Push code to GitHub/GitLab
-2. Create new Web Service on Render
-3. Root directory: `server`
-4. Build command: `npm install && npm run build`
-5. Start command: `node dist/server.js`
-6. Set all environment variables from .env
-7. Deploy
+### Backend (Render)
 
-## MongoDB Atlas Configuration
+1. Create new "Web Service" on Render
+2. Connect repository
+3. Configure:
+   - **Runtime**: `Node`
+   - **Build Command**: `cd server && npm install && npm run build`
+   - **Start Command**: `cd server && npm start`
+   - **Plan**: `Starter` (free tier works for small traffic)
+4. Add all environment variables from `server/.env`
+5. Deploy
 
-1. Create free cluster at mongodb.com/cloud/atlas
-2. Add IP whitelist entry: 0.0.0.0/0
-3. Create database user with read/write permissions
-4. Copy connection string to MONGODB_URI in .env
-5. Replace password and database name in connection string
+**Important Render Environment Variables:**
+- `NODE_ENV=production`
+- `CLIENT_URL=https://your-frontend.vercel.app`
+- `MONGODB_URI=<your-atlas-connection-string>`
+- `JWT_SECRET=<random-64-char-string>`
 
-## Cloudinary Setup
+### MongoDB Atlas Configuration
 
-1. Create free account at cloudinary.com
-2. Copy Cloud Name, API Key, API Secret
-3. Add these to your server environment variables
-4. Used for certificate and project image uploads
+For production:
+1. Ensure IP whitelist includes Render's IP range (or `0.0.0.0/0` for simplicity)
+2. Create a dedicated database user with strong password
+3. Enable database backups
 
-## Admin Creation
+### Cloudinary Setup (Optional)
 
-The server automatically creates an initial admin user on first startup:
-- Email: admin@portfolio.com
-- Password: admin123
+1. Create free account at https://cloudinary.com
+2. Copy API credentials to `.env`
+3. This enables image uploads from admin panel
 
-**Important**: Change the default password immediately after first login.
+## 🔑 Admin Access
 
-## Troubleshooting
+After seeding, access admin panel:
+- URL: `http://localhost:5173/admin/login`
+- Default username: `shahjahan`
+- Default password: `Aliya44!`
 
-- **CORS Errors**: Ensure CLIENT_URL matches your frontend origin exactly
-- **MongoDB Connection**: Check IP whitelist settings in MongoDB Atlas
-- **Build Failures**: Run `npm run typecheck` to see TypeScript errors
-- **Login Issues**: Verify JWT_SECRET is set and cookies are being sent with credentials
+Change these credentials in production!
 
-## Security Features
+## 🔒 Security Features
 
-- Helmet.js for security headers
-- CORS with origin validation
-- Rate limiting (100 requests per 15 minutes)
-- HTTP-only secure cookies in production
-- JWT authentication for admin routes
-- Zod validation on all API inputs
-- Password hashing with bcrypt
-- NoSQL injection protection via Mongoose
+- **Helmet.js** - Security headers
+- **CORS** - Restricted to trusted origins
+- **Rate Limiting** - 100 requests per 15 minutes
+- **JWT Authentication** - HttpOnly, Secure cookies in production
+- **Zod Validation** - All API inputs validated
+- **Password Hashing** - bcrypt with salt rounds
+- **NoSQL Injection Protection** - Mongoose schema validation
+
+## 📊 Performance
+
+- **Code Splitting** - Lazy loaded admin routes
+- **Bundle Size** - ~300KB main bundle
+- **Lazy Loading** - Components loaded on demand
+- **Image Optimization** - Cloudinary responsive images
+- **Framer Motion** - GPU-accelerated animations
+
+## 🐛 Troubleshooting
+
+### MongoDB Connection Errors
+- Verify IP whitelist includes your current IP
+- Check connection string format (use `mongodb+srv://` for Atlas)
+- Ensure cluster status is "Running" in Atlas dashboard
+
+### Admin Login Issues
+- Restart backend server to reload `.env`
+- Verify `JWT_SECRET` is set correctly
+- Clear browser cookies
+
+### Frontend API Errors
+- Check Vite proxy configuration in `vite.config.ts`
+- Ensure backend is running on port 3001
+- Verify CORS origin matches `CLIENT_URL`
+
+## 📄 License
+
+MIT License - see LICENSE file for details.
