@@ -58,9 +58,9 @@ const Contact = () => {
   return (
     <>
       <MetaTag
-        title="Contact - Shah Jan"
-        description="Get in touch with Shah Jan. Have a project in mind or just want to say hi? Feel free to reach out."
-        keywords="contact, get in touch, project, hire, shah jan"
+        title="Contact | Shah Jan — Full-Stack, Mobile & AI Engineer"
+        description="Get in touch with Shah Jan for collaboration, project discussions, or technical inquiries. I'm open to discussing full-stack, mobile, and AI engineering opportunities."
+        keywords="contact, get in touch, project, hire, shah jan, collaboration, full-stack engineer"
       />
       <section id="contact" className="py-24">
         <div className="container mx-auto">
@@ -74,8 +74,7 @@ const Contact = () => {
               Get In Touch
             </h2>
             <p className="mx-auto mt-4 max-w-3xl text-muted-foreground">
-              Have a project in mind or just want to say hi? Feel free to reach
-              out.
+              I'm open to discussing collaboration opportunities, technical consulting, or interesting project ideas. Whether you're looking for a full-stack engineer, exploring mobile application development, or interested in applied AI integrations, feel free to reach out.
             </p>
           </motion.div>
 

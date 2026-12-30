@@ -40,9 +40,9 @@ const About = () => {
   return (
     <>
       <MetaTag
-        title="About Shah Jan"
-        description="Learn about Shah Jan's background, education, and development journey."
-        keywords="about, background, education, journey, shah jan"
+        title="About | Shah Jan — Full-Stack, Mobile & AI Engineer"
+        description="Shah Jan — Full-Stack, Mobile & AI Engineer. BS Computer Science, University of Turbat. Technical interests include React, TypeScript, Node.js, Flutter, and applied AI."
+        keywords="about, background, education, journey, shah jan, full-stack, mobile engineer, AI engineer"
       />
       <section id="about" className="py-24">
         <div className="container mx-auto">
@@ -71,9 +71,7 @@ const About = () => {
                 Who is Shah Jan?
               </h3>
               <p className="mt-4 text-muted-foreground">
-                Shah Jan is a Computer Science student at the University of
-                Turbat, interested in building full-stack web platforms, Flutter
-                applications, and practical AI-powered solutions.
+                I'm Shah Jan, a Full-Stack, Mobile & AI Engineer based in Turbat, Balochistan, Pakistan, and a BS Computer Science student at the University of Turbat. I design and implement end-to-end software solutions — from React and TypeScript frontends to Node.js and Python backends, from Flutter mobile experiences to applied AI systems with LLMs, RAG pipelines, and vector embeddings. I focus on building production-ready applications that solve real problems with clear architecture and maintainable code.
               </p>
               <div className="mt-6 space-y-4">
                 <motion.div

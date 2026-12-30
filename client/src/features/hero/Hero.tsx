@@ -81,9 +81,9 @@ export const Hero = () => {
   return (
     <>
       <MetaTag
-        title="Shah Jan | Full-Stack Developer"
-        description="Meet Shah Jan, a full-stack developer and Computer Science student at the University of Turbat."
-        keywords="Shah Jan, full-stack developer, Flutter, portfolio"
+        title="Shah Jan | Full-Stack, Mobile & AI Engineer"
+        description="Full-stack developer and Computer Science student at the University of Turbat. Building web platforms, mobile apps, and AI integrations."
+        keywords="Shah Jan, full-stack developer, mobile engineer, AI engineer, React, TypeScript, Flutter, portfolio"
       />
 
       <section
@@ -132,12 +132,10 @@ export const Hero = () => {
               Hi, I’m Shah Jan.
             </h1>
             <h2 className="mt-4 font-heading text-xl font-semibold text-blue-700 sm:text-2xl">
-              Full-Stack Developer &amp; Computer Science Student
+              Full-Stack, Mobile &amp; AI Engineer
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600 md:mx-0">
-              I build useful web and mobile experiences with thoughtful details,
-              clean interfaces, and a curiosity for what technology can make
-              possible.
+              I architect full-stack web platforms, cross-platform mobile applications, and practical AI integrations. My work spans from database schema design to production deployment, with a focus on clean, maintainable code and user-centered experiences.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
