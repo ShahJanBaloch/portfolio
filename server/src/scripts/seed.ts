@@ -114,6 +114,68 @@ const projects = [
     featured: true,
     published: true,
   },
+  {
+    title: "Portfolio Website",
+    slug: "portfolio",
+    shortDescription: "Full-stack portfolio built with React, TypeScript, and MongoDB.",
+    description: "A comprehensive full-stack portfolio website built with React 18, TypeScript, Node.js, Express, and MongoDB, featuring project showcase, admin dashboard, and contact management.",
+    category: "web",
+    technologies: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Framer Motion"],
+    githubUrl: "https://github.com/ShahJanBaloch/portfolio",
+    problem: "Needed a professional portfolio platform to showcase projects, skills, and professional experience with dynamic admin management.",
+    solution: "A full-stack portfolio application with separate client/server/shared architecture, featuring admin authentication, project CRUD operations, and responsive design.",
+    features: [
+      "React 18 + TypeScript frontend",
+      "Node.js + Express REST API",
+      "MongoDB + Mongoose database",
+      "JWT authentication system",
+      "Admin dashboard for content management",
+      "Framer Motion animations",
+      "Cloudinary image integration"
+    ],
+    featured: true,
+    published: true,
+  },
+  {
+    title: "ShahJanBaloch Profile README",
+    slug: "shahjanbaloch-profile",
+    shortDescription: "Dynamic GitHub profile README with project showcase.",
+    description: "A comprehensive GitHub profile README that serves as a professional landing page, showcasing engineering focus areas, featured projects, and technical stack.",
+    category: "web",
+    technologies: ["Markdown", "SVG", "GitHub", "README"],
+    githubUrl: "https://github.com/ShahJanBaloch/ShahJanBaloch",
+    problem: "GitHub profile lacked a dynamic, professional presentation of engineering capabilities and project portfolio.",
+    solution: "A comprehensive profile README that acts as a landing page, highlighting technical expertise, featured builds, and contact information.",
+    features: [
+      "Featured projects showcase section",
+      "Technical stack categorization",
+      "Engineering focus areas display",
+      "Contact links and social profiles",
+      "SVG icon assets and branding"
+    ],
+    featured: true,
+    published: true,
+  },
+  {
+    title: "Applied AI & RAG Systems",
+    slug: "ai-rag-systems",
+    shortDescription: "Document-grounded LLM workflows with vector search.",
+    description: "Building document-grounded assistants and automated API workflows powered by vector embeddings, semantic search, and structured tool calling.",
+    category: "ai-iot",
+    technologies: ["Python", "FastAPI", "LLMs", "Vector Search", "Embeddings", "Semantic Search"],
+    githubUrl: "https://github.com/ShahJanBaloch",
+    problem: "Traditional chatbot implementations lack grounding in specific documents and produce hallucinations.",
+    solution: "Retrieval-Augmented Generation (RAG) systems that combine document embeddings with LLM reasoning for accurate, context-aware responses.",
+    features: [
+      "Document embedding and vector storage",
+      "Semantic search retrieval pipeline",
+      "LLM integration with context injection",
+      "FastAPI REST endpoints",
+      "Structured tool calling framework"
+    ],
+    featured: true,
+    published: true,
+  },
 ];
 
 const skills = [
