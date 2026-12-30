@@ -35,13 +35,13 @@ const SectionHeading = ({
   description: string;
 }) => (
   <div className="mb-10 max-w-2xl">
-    <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
+    <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">
       {eyebrow}
     </p>
-    <h2 className="font-heading text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+    <h2 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
       {title}
     </h2>
-    <p className="mt-3 leading-7 text-slate-600">{description}</p>
+    <p className="mt-3 leading-7 text-muted-foreground">{description}</p>
   </div>
 );
 
@@ -95,9 +95,9 @@ export const Hero = () => {
           <div className="relative mx-auto w-full max-w-[19rem] sm:max-w-[22rem]">
             <div
               aria-hidden="true"
-              className="absolute -inset-3 rounded-full border border-dashed border-blue-200"
+              className="absolute -inset-3 rounded-full border border-dashed border-primary/20"
             />
-            <div className="relative aspect-square overflow-hidden rounded-full bg-amber-300 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.35)]">
+            <div className="relative aspect-square overflow-hidden rounded-full bg-accent shadow-[0_24px_60px_-28px_rgba(15,23,42,0.35)]">
               {profileImageAvailable ? (
                 <img
                   src={profileImage}
@@ -107,7 +107,7 @@ export const Hero = () => {
                 />
               ) : (
                 <div
-                  className="flex h-full w-full items-center justify-center font-heading text-7xl font-bold text-slate-950"
+                  className="flex h-full w-full items-center justify-center font-heading text-7xl font-bold text-foreground"
                   role="img"
                   aria-label="Profile photo placeholder for Shah Jan"
                 >
@@ -115,39 +115,39 @@ export const Hero = () => {
                 </div>
               )}
             </div>
-            <div className="absolute -bottom-3 right-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm sm:right-0">
+            <div className="absolute -bottom-3 right-2 rounded-full border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground shadow-sm sm:right-0 transition-colors duration-300">
               Turbat, Pakistan
             </div>
           </div>
 
           <div className="text-center md:text-left">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-800">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               Developer · Builder · Learner
             </p>
             <h1
               id="home-title"
-              className="font-heading text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl"
+              className="font-heading text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
             >
               Hi, I’m Shah Jan.
             </h1>
-            <h2 className="mt-4 font-heading text-xl font-semibold text-blue-700 sm:text-2xl">
+            <h2 className="mt-4 font-heading text-xl font-semibold text-primary sm:text-2xl">
               Full-Stack, Mobile &amp; AI Engineer
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-slate-600 md:mx-0">
+            <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-muted-foreground md:mx-0">
               I architect full-stack web platforms, cross-platform mobile applications, and practical AI integrations. My work spans from database schema design to production deployment, with a focus on clean, maintainable code and user-centered experiences.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:bg-primary/90 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 Explore my work <FiArrowUpRight aria-hidden="true" />
-              </a>
+              </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-5 py-3 text-sm font-semibold text-secondary-foreground transition-all duration-200 hover:border-primary/50 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 Get in touch
               </Link>
@@ -161,7 +161,7 @@ export const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   <Icon aria-hidden="true" />
                 </a>
@@ -173,7 +173,7 @@ export const Hero = () => {
 
       <section
         id="education"
-        className="scroll-mt-24 border-t border-slate-200 py-16 sm:py-20"
+        className="scroll-mt-24 border-t border-border py-16 sm:py-20"
         aria-labelledby="education-title"
       >
         <div className="mx-auto max-w-6xl">
@@ -182,23 +182,23 @@ export const Hero = () => {
             title="A foundation for what’s next."
             description="Learning the principles behind the software I build."
           />
-          <article className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:p-8">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-blue-700">
+          <article className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors duration-300 sm:flex-row sm:items-center sm:p-8">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-2xl text-primary">
               <FiBookOpen aria-hidden="true" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-semibold text-blue-700">
+              <p className="text-sm font-semibold text-primary">
                 2021 — Present
               </p>
               <h3
                 id="education-title"
-                className="mt-1 font-heading text-xl font-bold text-slate-950"
+                className="mt-1 font-heading text-xl font-bold text-card-foreground"
               >
                 BS in Computer Science
               </h3>
-              <p className="mt-1 text-slate-600">University of Turbat</p>
+              <p className="mt-1 text-muted-foreground">University of Turbat</p>
             </div>
-            <span className="w-fit rounded-full bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-600">
+            <span className="w-fit rounded-full bg-secondary px-3 py-1.5 text-sm font-medium text-secondary-foreground">
               Turbat, Pakistan
             </span>
           </article>
@@ -207,7 +207,7 @@ export const Hero = () => {
 
       <section
         id="projects"
-        className="scroll-mt-24 border-t border-slate-200 py-16 sm:py-20"
+        className="scroll-mt-24 border-t border-border py-16 sm:py-20"
         aria-labelledby="projects-title"
       >
         <div className="mx-auto max-w-6xl">
@@ -220,12 +220,12 @@ export const Hero = () => {
             Selected projects
           </h2>
           {projectsLoading ? (
-            <p className="text-sm text-slate-500" role="status">
+            <p className="text-sm text-muted-foreground" role="status">
               Loading projects…
             </p>
           ) : projectsError ? (
             <p
-              className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800"
+              className="rounded-xl border border-destructive/20 bg-destructive/10 p-5 text-sm text-destructive"
               role="alert"
             >
               Projects couldn’t be loaded right now. Please try again later or
@@ -240,23 +240,23 @@ export const Hero = () => {
               {projects.map((project, index) => (
                 <article
                   key={project._id}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-slate-200/60"
+                  className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10"
                 >
                   <div className="mb-6 flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-lg font-bold text-amber-700">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-lg font-bold text-primary">
                       <FiCode aria-hidden="true" />
                     </span>
-                    <span className="text-sm font-medium tabular-nums text-slate-400">
+                    <span className="text-sm font-medium tabular-nums text-muted-foreground">
                       0{index + 1}
                     </span>
                   </div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                     {project.category.replace("-", " / ")}
                   </p>
-                  <h3 className="mt-2 font-heading text-xl font-bold text-slate-950">
+                  <h3 className="mt-2 font-heading text-xl font-bold text-card-foreground">
                     {project.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                  <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">
                     {project.shortDescription}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
@@ -265,7 +265,7 @@ export const Hero = () => {
                       .map((technology: string) => (
                         <span
                           key={technology}
-                          className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600"
+                          className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-secondary-foreground"
                         >
                           {technology}
                         </span>
@@ -273,7 +273,7 @@ export const Hero = () => {
                   </div>
                   <Link
                     to={`/projects/${project.slug}`}
-                    className="mt-6 inline-flex w-fit items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900"
+                    className="mt-6 inline-flex w-fit items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80 transition-colors duration-200"
                   >
                     Project details <FiArrowUpRight aria-hidden="true" />
                   </Link>
@@ -281,16 +281,16 @@ export const Hero = () => {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-              <p className="font-medium text-slate-800">
+            <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+              <p className="font-medium text-card-foreground">
                 New work is on the way.
               </p>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Visit the projects page to see the full portfolio.
               </p>
               <Link
                 to="/projects"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80 transition-colors duration-200"
               >
                 Browse projects <FiArrowUpRight aria-hidden="true" />
               </Link>
@@ -301,7 +301,7 @@ export const Hero = () => {
 
       <section
         id="awards"
-        className="scroll-mt-24 border-t border-slate-200 py-16 sm:py-20"
+        className="scroll-mt-24 border-t border-border py-16 sm:py-20"
         aria-labelledby="awards-title"
       >
         <div className="mx-auto max-w-6xl">
@@ -314,12 +314,12 @@ export const Hero = () => {
             Awards and certificates
           </h2>
           {certificatesLoading ? (
-            <p className="text-sm text-slate-500" role="status">
+            <p className="text-sm text-muted-foreground" role="status">
               Loading certificates…
             </p>
           ) : certificatesError ? (
             <p
-              className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800"
+              className="rounded-xl border border-destructive/20 bg-destructive/10 p-5 text-sm text-destructive"
               role="alert"
             >
               Certificates couldn’t be loaded right now. Please try again later
@@ -334,26 +334,26 @@ export const Hero = () => {
               {certificates.map((certificate) => (
                 <article
                   key={certificate._id}
-                  className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5"
+                  className="flex gap-4 rounded-2xl border border-border bg-card p-5 transition-colors duration-300"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-xl text-amber-700">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-xl text-primary">
                     <FiAward aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-heading font-bold text-slate-950">
+                    <h3 className="font-heading font-bold text-card-foreground">
                       {certificate.title}
                     </h3>
-                    <p className="mt-1 text-sm text-slate-600">
+                    <p className="mt-1 text-sm text-muted-foreground">
                       {certificate.issuer}
                     </p>
-                    <p className="mt-2 text-xs text-slate-500">
+                    <p className="mt-2 text-xs text-muted-foreground">
                       {certificate.date}
                     </p>
                     <a
                       href={certificate.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900"
+                      className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80 transition-colors duration-200"
                     >
                       View certificate <FiArrowUpRight aria-hidden="true" />
                     </a>
@@ -362,11 +362,11 @@ export const Hero = () => {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-              <p className="font-medium text-slate-800">
+            <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+              <p className="font-medium text-card-foreground">
                 Achievements will appear here soon.
               </p>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-muted-foreground">
                 Check back for new certificates and awards.
               </p>
             </div>
