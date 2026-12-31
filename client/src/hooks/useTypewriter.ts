@@ -1,75 +1,56 @@
 import { useEffect, useState, useRef } from "react";
 
 interface UseTypewriterOptions {
+  phrases: string[];
   typingSpeed?: number;
   deletingSpeed?: number;
   pauseDuration?: number;
 }
 
-export const useTypewriter = (
-  words: string[],
-  options: UseTypewriterOptions = {},
-) => {
-  const {
-    typingSpeed = 80,
-    deletingSpeed = 40,
-    pauseDuration = 2000,
-  } = options;
+export const useTypewriter = ({
+  phrases,
+  typingSpeed = 80,
+  deletingSpeed = 40,
+  pauseDuration = 1500,
+}: UseTypewriterOptions) => {
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [wordIndex, setWordIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const prefersReducedMotion = useRef(
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [showCursor, setShowCursor] = useState(true);
+  const prefersReducedMotion = useRef(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     if (prefersReducedMotion.current) {
-      setDisplayText(words[wordIndex]);
+      setDisplayText(phrases[0]);
       return;
     }
 
-    const currentWord = words[wordIndex];
-
-    if (isPaused) {
-      const pauseTimeout = setTimeout(() => {
-        setIsPaused(false);
-        setIsDeleting(true);
-      }, pauseDuration);
-      return () => clearTimeout(pauseTimeout);
-    }
-
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (displayText.length < currentWord.length) {
-            setDisplayText(currentWord.slice(0, displayText.length + 1));
-          } else {
-            setIsPaused(true);
-          }
+    const currentPhrase = phrases[phraseIndex];
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        if (displayText.length < currentPhrase.length) {
+          setDisplayText(currentPhrase.slice(0, displayText.length + 1));
         } else {
-          if (displayText.length > 0) {
-            setDisplayText(displayText.slice(0, -1));
-          } else {
-            setIsDeleting(false);
-            setWordIndex((prev) => (prev + 1) % words.length);
-          }
+          setTimeout(() => setIsDeleting(true), pauseDuration);
         }
-      },
-      isDeleting ? deletingSpeed : typingSpeed,
-    );
+      } else {
+        if (displayText.length > 0) {
+          setDisplayText(displayText.slice(0, -1));
+        } else {
+          setIsDeleting(false);
+          setPhraseIndex((prev) => (prev + 1) % phrases.length);
+        }
+      }
+    }, isDeleting ? deletingSpeed : typingSpeed);
 
     return () => clearTimeout(timeout);
-  }, [
-    displayText,
-    isDeleting,
-    wordIndex,
-    words,
-    typingSpeed,
-    deletingSpeed,
-    pauseDuration,
-    isPaused,
-  ]);
+  }, [displayText, isDeleting, phraseIndex, phrases, typingSpeed, deletingSpeed, pauseDuration]);
 
-  return { displayText, isTyping: !isDeleting && !isPaused };
+  useEffect(() => {
+    if (prefersReducedMotion.current) return;
+    const cursorInterval = setInterval(() => setShowCursor((prev) => !prev), 530);
+    return () => clearInterval(cursorInterval);
+  }, []);
+
+  return { displayText, showCursor };
 };
