@@ -62,6 +62,22 @@
   }
 }
 
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
 @layer utilities {
   .glass {
     @apply bg-background/80 backdrop-blur-xl;
@@ -69,10 +85,26 @@
   .glass-strong {
     @apply bg-background/95 backdrop-blur-2xl;
   }
-  .text-gradient {
-    @apply bg-gradient-to-r from-foreground via-foreground/80 to-foreground bg-clip-text text-transparent;
+  .text-gradient-animated {
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899, #06b6d4);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-shift 6s ease infinite;
   }
   .hover-lift {
     @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+  .float-subtle {
+    animation: float-subtle 6s ease-in-out infinite;
+  }
+  .pulse-slow {
+    animation: pulse-slow 2s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .text-gradient-animated, .float-subtle, .pulse-slow {
+      animation: none !important;
+    }
   }
 }
