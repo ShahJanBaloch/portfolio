@@ -1,9 +1,6 @@
 interface UseCountUpOptions {
-  duration?: number;
+    end: number;
+    duration?: number;
 }
-export declare const useCountUp: (
-  target: number,
-  enabled?: boolean,
-  options?: UseCountUpOptions,
-) => number;
+export declare const useCountUp: ({ end, duration }: UseCountUpOptions) => number;
 export {};
