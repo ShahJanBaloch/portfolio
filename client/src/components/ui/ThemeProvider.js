@@ -7,29 +7,35 @@ const initialState = {
 };
 const ThemeProviderContext = createContext(initialState);
 export function ThemeProvider({ children, defaultTheme = "system", storageKey = "vite-ui-theme", ...props }) {
-    const [theme, setTheme] = useState(() => localStorage.getItem(storageKey) || defaultTheme);
+    const [theme, setThemeState] = useState(() => localStorage.getItem(storageKey) || defaultTheme);
     const [resolvedTheme, setResolvedTheme] = useState("light");
     useEffect(() => {
         const root = window.document.documentElement;
-        root.classList.remove("light", "dark");
-        let currentTheme;
-        if (theme === "system") {
-            currentTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
-        }
-        else {
-            currentTheme = theme;
-        }
-        root.classList.add(currentTheme);
-        setResolvedTheme(currentTheme);
+        const applyTheme = () => {
+            root.classList.remove("light", "dark");
+            let currentTheme;
+            if (theme === "system") {
+                currentTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark"
+                    : "light";
+            }
+            else {
+                currentTheme = theme;
+            }
+            root.classList.add(currentTheme);
+            setResolvedTheme(currentTheme);
+        };
+        applyTheme();
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        mediaQuery.addEventListener("change", applyTheme);
+        return () => mediaQuery.removeEventListener("change", applyTheme);
     }, [theme]);
     const value = {
         theme,
         resolvedTheme,
-        setTheme: (theme) => {
-            localStorage.setItem(storageKey, theme);
-            setTheme(theme);
+        setTheme: (newTheme) => {
+            localStorage.setItem(storageKey, newTheme);
+            setThemeState(newTheme);
         },
     };
     return (_jsx(ThemeProviderContext.Provider, { ...props, value: value, children: children }));
