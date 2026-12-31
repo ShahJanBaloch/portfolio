@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-export const useTextReveal = ({ triggerOnce = true, threshold = 0.5, } = {}) => {
+export const useTextReveal = ({ triggerOnce = true, threshold = 0.2 } = {}) => {
     const ref = useRef(null);
     const [isRevealed, setIsRevealed] = useState(false);
     const prefersReducedMotion = useRef(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -14,9 +14,8 @@ export const useTextReveal = ({ triggerOnce = true, threshold = 0.5, } = {}) => 
         const observer = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting) {
                 setIsRevealed(true);
-                if (triggerOnce) {
-                    observer.unobserve(element);
-                }
+                if (triggerOnce)
+                    observer.disconnect();
             }
             else if (!triggerOnce) {
                 setIsRevealed(false);
