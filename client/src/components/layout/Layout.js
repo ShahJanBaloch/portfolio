@@ -6,7 +6,7 @@ const Layout = () => {
     const { pathname } = useLocation();
     const isHome = pathname === "/";
     return (_jsxs("div", { className: "flex min-h-screen flex-col", children: [_jsx(Header, {}), _jsx("main", { className: isHome
-                    ? "w-full flex-grow bg-white px-4 text-slate-950"
-                    : "container mx-auto flex-grow px-4 py-8 sm:px-6 lg:px-8", children: _jsx(Outlet, {}) }), _jsx(Footer, {})] }));
+                    ? "w-full flex-grow px-4 pt-24"
+                    : "container mx-auto flex-grow px-4 py-8 pt-24 sm:px-6 lg:px-8", children: _jsx(Outlet, {}) }), _jsx(Footer, {})] }));
 };
 export default Layout;
