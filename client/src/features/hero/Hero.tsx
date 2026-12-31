@@ -3,9 +3,11 @@ import axios from "axios";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { FiArrowUpRight, FiAward, FiBookOpen, FiCode } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import type { Certificate, Project } from "shared";
 import profileImage from "../../../../profile images/Shah Jan Profile Pic.jpg";
 import MetaTag from "../../components/MetaTag";
+import { useTypewriter } from "../../hooks/useTypewriter";
 
 const socialLinks = [
   {
@@ -25,6 +27,8 @@ const socialLinks = [
   },
 ];
 
+const typewriterPhrases = ["Full-Stack Engineer", "Flutter Developer", "AI Integrator"];
+
 const SectionHeading = ({
   eyebrow,
   title,
@@ -34,7 +38,13 @@ const SectionHeading = ({
   title: string;
   description: string;
 }) => (
-  <div className="mb-12">
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-100px" }}
+    transition={{ duration: 0.6, ease: "easeOut" }}
+    className="mb-12"
+  >
     <p className="mb-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
       {eyebrow}
     </p>
@@ -42,8 +52,20 @@ const SectionHeading = ({
       {title}
     </h2>
     <p className="mt-3 text-muted-foreground">{description}</p>
-  </div>
+  </motion.div>
 );
+
+const staggerContainer = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+const itemFadeIn = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
 
 export const Hero = () => {
   const [profileImageAvailable, setProfileImageAvailable] = useState(true);
@@ -53,6 +75,7 @@ export const Hero = () => {
   const [certificatesLoading, setCertificatesLoading] = useState(true);
   const [projectsError, setProjectsError] = useState(false);
   const [certificatesError, setCertificatesError] = useState(false);
+  const { displayText, showCursor } = useTypewriter({ phrases: typewriterPhrases });
 
   useEffect(() => {
     axios
@@ -92,22 +115,28 @@ export const Hero = () => {
         aria-labelledby="home-title"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col-reverse items-center gap-12 md:flex-row md:items-start md:gap-16">
-            <div className="flex-1 text-center md:text-left">
+          <motion.div
+            initial="hidden"
+            animate="show"
+            variants={staggerContainer}
+            className="flex flex-col-reverse items-center gap-12 md:flex-row md:items-start md:gap-16"
+          >
+            <motion.div variants={itemFadeIn} className="flex-1 text-center md:text-left">
               <h1
                 id="home-title"
-                className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+                className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
               >
-                Shah Jan
+                <span className="text-gradient-animated">Shah Jan</span>
               </h1>
-              <p className="mt-4 text-xl text-muted-foreground">
-                Full-Stack, Mobile & AI Engineer
+              <p className="mt-4 text-xl text-muted-foreground h-8">
+                {displayText}
+                <span className={`${showCursor ? "opacity-100" : "opacity-0"} transition-opacity`}>|</span>
               </p>
-              <p className="mt-6 max-w-xl text-muted-foreground">
+              <motion.p variants={itemFadeIn} className="mt-6 max-w-xl text-muted-foreground">
                 I build web platforms, mobile applications, and AI integrations. Clean code, thoughtful design, and practical solutions.
-              </p>
+              </motion.p>
 
-              <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
+              <motion.div variants={itemFadeIn} className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
                 <Link
                   to="/projects"
                   className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all hover:opacity-90"
@@ -120,9 +149,9 @@ export const Hero = () => {
                 >
                   Contact
                 </Link>
-              </div>
+              </motion.div>
 
-              <div className="mt-8 flex justify-center gap-4 md:justify-start">
+              <motion.div variants={itemFadeIn} className="mt-8 flex justify-center gap-4 md:justify-start">
                 {socialLinks.map(({ label, href, icon: Icon }) => (
                   <a
                     key={label}
@@ -135,11 +164,11 @@ export const Hero = () => {
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </a>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <div className="relative flex-shrink-0">
-              <div className="relative h-64 w-64 overflow-hidden rounded-2xl bg-secondary sm:h-80 sm:w-80">
+            <motion.div variants={itemFadeIn} className="relative flex-shrink-0">
+              <div className="relative h-64 w-64 overflow-hidden rounded-2xl bg-secondary sm:h-80 sm:w-80 float-subtle">
                 {profileImageAvailable ? (
                   <img
                     src={profileImage}
@@ -157,8 +186,8 @@ export const Hero = () => {
                   </div>
                 )}
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -173,7 +202,13 @@ export const Hero = () => {
             title="Background"
             description="Learning the fundamentals behind every line of code."
           />
-          <article className="flex flex-col gap-4 rounded-xl border border-border p-6 sm:flex-row sm:items-center">
+          <motion.article
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex flex-col gap-4 rounded-xl border border-border p-6 sm:flex-row sm:items-center hover-lift"
+          >
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-secondary">
               <FiBookOpen className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
             </div>
@@ -184,7 +219,7 @@ export const Hero = () => {
               </h3>
               <p className="text-muted-foreground">University of Turbat</p>
             </div>
-          </article>
+          </motion.article>
         </div>
       </section>
 
@@ -219,11 +254,18 @@ export const Hero = () => {
               .
             </p>
           ) : projects.length > 0 ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={staggerContainer}
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
               {projects.map((project) => (
-                <article
+                <motion.article
                   key={project._id}
-                  className="group flex flex-col rounded-xl border border-border p-6 transition-all hover:border-foreground/20"
+                  variants={itemFadeIn}
+                  className="group flex flex-col rounded-xl border border-border p-6 transition-all hover:border-foreground/20 hover-lift"
                 >
                   <div className="mb-4 flex items-center justify-between">
                     <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
@@ -255,9 +297,9 @@ export const Hero = () => {
                   >
                     View <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           ) : (
             <div className="rounded-xl border border-dashed border-border p-8 text-center">
               <p className="font-medium text-foreground">
@@ -308,11 +350,18 @@ export const Hero = () => {
               .
             </p>
           ) : certificates.length > 0 ? (
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={staggerContainer}
+              className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+            >
               {certificates.map((certificate) => (
-                <article
+                <motion.article
                   key={certificate._id}
-                  className="flex gap-4 rounded-xl border border-border p-5 transition-all hover:border-foreground/20"
+                  variants={itemFadeIn}
+                  className="flex gap-4 rounded-xl border border-border p-5 transition-all hover:border-foreground/20 hover-lift"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary">
                     <FiAward className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
@@ -336,9 +385,9 @@ export const Hero = () => {
                       View <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                   </div>
-                </article>
+                </motion.article>
               ))}
-            </div>
+            </motion.div>
           ) : (
             <div className="rounded-xl border border-dashed border-border p-8 text-center">
               <p className="font-medium text-foreground">

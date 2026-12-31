@@ -10,13 +10,11 @@ type ThemeProviderProps = {
 
 type ThemeProviderState = {
   theme: Theme;
-  resolvedTheme: "light" | "dark";
   setTheme: (theme: Theme) => void;
 };
 
 const initialState: ThemeProviderState = {
   theme: "system",
-  resolvedTheme: "light",
   setTheme: () => null,
 };
 
@@ -24,48 +22,43 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 export function ThemeProvider({
   children,
-  defaultTheme = "system",
+  defaultTheme = "dark",
   storageKey = "vite-ui-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setThemeState] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
-  );
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem(storageKey) as Theme;
+      if (stored) return stored;
+      return defaultTheme;
+    }
+    return defaultTheme;
+  });
 
   useEffect(() => {
     const root = window.document.documentElement;
+    root.classList.remove("light", "dark");
 
     const applyTheme = () => {
-      root.classList.remove("light", "dark");
-
-      let currentTheme: "light" | "dark";
-      if (theme === "system") {
-        currentTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
-      } else {
-        currentTheme = theme;
-      }
-
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      const currentTheme = theme === "system" ? systemTheme : theme;
       root.classList.add(currentTheme);
-      setResolvedTheme(currentTheme);
     };
 
     applyTheme();
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     mediaQuery.addEventListener("change", applyTheme);
-
     return () => mediaQuery.removeEventListener("change", applyTheme);
   }, [theme]);
 
   const value = {
     theme,
-    resolvedTheme,
-    setTheme: (newTheme: Theme) => {
-      localStorage.setItem(storageKey, newTheme);
-      setThemeState(newTheme);
+    setTheme: (theme: Theme) => {
+      localStorage.setItem(storageKey, theme);
+      setTheme(theme);
     },
   };
 
@@ -75,5 +68,3 @@ export function ThemeProvider({
     </ThemeProviderContext.Provider>
   );
 }
-
-export { ThemeProviderContext };

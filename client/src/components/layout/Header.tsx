@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 import { ThemeToggle } from "../ui/ThemeToggle";
+import { useScrambleText } from "../../hooks/useScrambleText";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -11,6 +12,43 @@ const navLinks = [
   { name: "Certificates", href: "/certificates" },
   { name: "Contact", href: "/contact" },
 ];
+
+const NavLink = ({ name, href, isActive }: { name: string; href: string; isActive: boolean }) => {
+  const { displayText, handlers } = useScrambleText(name);
+
+  return (
+    <Link
+      to={href}
+      {...handlers}
+      aria-label={name}
+      className={`px-4 py-2 text-sm font-medium transition-all duration-200 ${
+        isActive
+          ? "text-foreground"
+          : "text-muted-foreground hover:text-foreground"
+      }`}
+    >
+      {displayText}
+    </Link>
+  );
+};
+
+const MobileNavLink = ({ name, href, isActive, onClick }: { name: string; href: string; isActive: boolean; onClick: () => void }) => {
+  const { displayText, handlers } = useScrambleText(name);
+
+  return (
+    <Link
+      to={href}
+      onClick={onClick}
+      {...handlers}
+      aria-label={name}
+      className={`rounded-lg px-4 py-3 text-sm font-medium transition-all ${
+        isActive ? "text-foreground bg-accent" : "text-muted-foreground hover:text-foreground"
+      }`}
+    >
+      {displayText}
+    </Link>
+  );
+};
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,17 +74,12 @@ const Header = () => {
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
             {navLinks.map((link) => (
-              <Link
+              <NavLink
                 key={link.name}
-                to={link.href}
-                className={`px-4 py-2 text-sm font-medium transition-all duration-200 ${
-                  isActive(link.href)
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {link.name}
-              </Link>
+                name={link.name}
+                href={link.href}
+                isActive={isActive(link.href)}
+              />
             ))}
             <div className="ml-2 pl-2 border-l border-border">
               <ThemeToggle />
@@ -77,16 +110,13 @@ const Header = () => {
         >
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
-              <Link
+              <MobileNavLink
                 key={link.name}
-                to={link.href}
+                name={link.name}
+                href={link.href}
+                isActive={isActive(link.href)}
                 onClick={() => setIsOpen(false)}
-                className={`rounded-lg px-4 py-3 text-sm font-medium transition-all ${
-                  isActive(link.href) ? "text-foreground bg-accent" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {link.name}
-              </Link>
+              />
             ))}
           </div>
         </nav>
