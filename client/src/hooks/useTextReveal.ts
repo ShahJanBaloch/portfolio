@@ -5,15 +5,10 @@ interface UseTextRevealOptions {
   threshold?: number;
 }
 
-export const useTextReveal = ({
-  triggerOnce = true,
-  threshold = 0.5,
-}: UseTextRevealOptions = {}) => {
+export const useTextReveal = ({ triggerOnce = true, threshold = 0.2 }: UseTextRevealOptions = {}) => {
   const ref = useRef<HTMLHeadingElement>(null);
   const [isRevealed, setIsRevealed] = useState(false);
-  const prefersReducedMotion = useRef(
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const prefersReducedMotion = useRef(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     if (prefersReducedMotion.current) {
@@ -28,14 +23,12 @@ export const useTextReveal = ({
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsRevealed(true);
-          if (triggerOnce) {
-            observer.unobserve(element);
-          }
+          if (triggerOnce) observer.disconnect();
         } else if (!triggerOnce) {
           setIsRevealed(false);
         }
       },
-      { threshold },
+      { threshold }
     );
 
     observer.observe(element);

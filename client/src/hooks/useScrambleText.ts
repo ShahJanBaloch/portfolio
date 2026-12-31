@@ -1,56 +1,45 @@
-import { useState, useCallback, useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 
 const CHARS = "!<>-_\\/[]{}—=+*^?#________";
 
 export const useScrambleText = (originalText: string) => {
   const [displayText, setDisplayText] = useState(originalText);
-  const intervalRef = useRef<number | null>(null);
-  const prefersReducedMotion = useRef(
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const animationRef = useRef<number | null>(null);
+  const prefersReducedMotion = useRef(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   const scramble = useCallback(() => {
     if (prefersReducedMotion.current) return;
 
     let iteration = 0;
-    const interval = setInterval(() => {
+    const originalChars = originalText.split("");
+
+    const animate = () => {
       setDisplayText(
-        originalText
-          .split("")
-          .map((_, index) => {
-            if (index < iteration) {
-              return originalText[index];
-            }
+        originalChars
+          .map((char, index) => {
+            if (char === " ") return " ";
+            if (index < iteration) return originalChars[index];
             return CHARS[Math.floor(Math.random() * CHARS.length)];
           })
-          .join(""),
+          .join("")
       );
 
-      iteration += 1 / 3;
-      if (iteration >= originalText.length) {
+      if (iteration < originalText.length) {
+        iteration += 0.5;
+        animationRef.current = requestAnimationFrame(animate);
+      } else {
         setDisplayText(originalText);
-        if (intervalRef.current) clearInterval(intervalRef.current);
       }
-    }, 30);
+    };
 
-    intervalRef.current = interval as unknown as number;
+    if (animationRef.current) cancelAnimationFrame(animationRef.current);
+    animationRef.current = requestAnimationFrame(animate);
   }, [originalText]);
 
   const reset = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
+    if (animationRef.current) cancelAnimationFrame(animationRef.current);
     setDisplayText(originalText);
   }, [originalText]);
 
-  return {
-    displayText,
-    handlers: {
-      onMouseEnter: scramble,
-      onMouseLeave: reset,
-      onFocus: scramble,
-      onBlur: reset,
-    },
-  };
+  return { displayText, handlers: { onMouseEnter: scramble, onFocus: scramble, onMouseLeave: reset, onBlur: reset } };
 };
