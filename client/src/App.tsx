@@ -30,7 +30,7 @@ const NotFound = React.lazy(() => import("./features/admin/NotFound"));
 
 const App = () => {
   return (
-    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <MetaTag
         title="Shah Jan's Portfolio"
         description="Welcome to my personal portfolio."
