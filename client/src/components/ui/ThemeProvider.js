@@ -2,28 +2,28 @@ import { jsx as _jsx } from "react/jsx-runtime";
 import { createContext, useEffect, useState } from "react";
 const initialState = {
     theme: "system",
-    resolvedTheme: "light",
     setTheme: () => null,
 };
 const ThemeProviderContext = createContext(initialState);
-export function ThemeProvider({ children, defaultTheme = "system", storageKey = "vite-ui-theme", ...props }) {
-    const [theme, setThemeState] = useState(() => localStorage.getItem(storageKey) || defaultTheme);
-    const [resolvedTheme, setResolvedTheme] = useState("light");
+export function ThemeProvider({ children, defaultTheme = "dark", storageKey = "vite-ui-theme", ...props }) {
+    const [theme, setTheme] = useState(() => {
+        if (typeof window !== "undefined") {
+            const stored = localStorage.getItem(storageKey);
+            if (stored)
+                return stored;
+            return defaultTheme;
+        }
+        return defaultTheme;
+    });
     useEffect(() => {
         const root = window.document.documentElement;
+        root.classList.remove("light", "dark");
         const applyTheme = () => {
-            root.classList.remove("light", "dark");
-            let currentTheme;
-            if (theme === "system") {
-                currentTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-                    ? "dark"
-                    : "light";
-            }
-            else {
-                currentTheme = theme;
-            }
+            const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+            const currentTheme = theme === "system" ? systemTheme : theme;
             root.classList.add(currentTheme);
-            setResolvedTheme(currentTheme);
         };
         applyTheme();
         const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -32,12 +32,10 @@ export function ThemeProvider({ children, defaultTheme = "system", storageKey = 
     }, [theme]);
     const value = {
         theme,
-        resolvedTheme,
-        setTheme: (newTheme) => {
-            localStorage.setItem(storageKey, newTheme);
-            setThemeState(newTheme);
+        setTheme: (theme) => {
+            localStorage.setItem(storageKey, theme);
+            setTheme(theme);
         },
     };
     return (_jsx(ThemeProviderContext.Provider, { ...props, value: value, children: children }));
 }
-export { ThemeProviderContext };
