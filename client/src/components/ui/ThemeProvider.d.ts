@@ -4,5 +4,11 @@ type ThemeProviderProps = {
     defaultTheme?: Theme;
     storageKey?: string;
 };
+type ThemeProviderState = {
+    theme: Theme;
+    setTheme: (theme: Theme) => void;
+    resolvedTheme: "dark" | "light";
+};
 export declare function ThemeProvider({ children, defaultTheme, storageKey, ...props }: ThemeProviderProps): import("react").JSX.Element;
+export declare const useTheme: () => ThemeProviderState;
 export {};

@@ -1,5 +1,5 @@
 import { FiMoon, FiSun, FiMonitor } from "react-icons/fi";
-import { useTheme } from "@/hooks/useTheme";
+import { useTheme } from "./ThemeProvider";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 
 export function ThemeToggle() {

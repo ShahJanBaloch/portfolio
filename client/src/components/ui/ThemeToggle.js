@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { FiMoon, FiSun, FiMonitor } from "react-icons/fi";
-import { useTheme } from "@/hooks/useTheme";
+import { useTheme } from "./ThemeProvider";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 export function ThemeToggle() {
     const { setTheme, resolvedTheme } = useTheme();
