@@ -3,7 +3,6 @@ import { MetaTag } from "../../components/MetaTag";
 import { Section, SectionHeading } from "../../components/ui/Section";
 import { LoadingState, ErrorState, EmptyState } from "../../components/ui/States";
 import { useCertificates } from "../../hooks/useCertificates";
-import { cn } from "../../lib/utils";
 
 function formatDate(value: string): string {
   const date = new Date(value);
