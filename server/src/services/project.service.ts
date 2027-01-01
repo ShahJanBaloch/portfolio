@@ -12,7 +12,7 @@ interface GetProjectsQuery {
 export const getProjects = async (
   query: GetProjectsQuery,
 ): Promise<IProject[]> => {
-  const { page = 1, limit = 10, category, search, sort, published } = query;
+  const { page = 1, limit = 50, category, search, sort, published } = query;
 
   const filter: Record<string, unknown> = {};
   if (category) filter.category = category;
