@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { FiArrowUpRight } from "react-icons/fi";
 import MetaTag from "../../components/MetaTag";
 import type { Project } from "shared";
 
@@ -59,8 +60,47 @@ const Projects = () => {
     }
   };
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
+  if (loading) {
+    return (
+      <>
+        <MetaTag
+          title="Projects - Shah Jan"
+          description="A selection of Shah Jan's work, from web apps to mobile solutions."
+          keywords="projects, web, mobile, ai, iot, portfolio"
+        />
+        <section id="projects" className="py-24">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-3 text-sm text-muted-foreground" role="status">
+              <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"></div>
+              Loading projects…
+            </div>
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  if (error) {
+    return (
+      <>
+        <MetaTag
+          title="Projects - Shah Jan"
+          description="A selection of Shah Jan's work, from web apps to mobile solutions."
+          keywords="projects, web, mobile, ai, iot, portfolio"
+        />
+        <section id="projects" className="py-24">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              className="rounded-xl border border-destructive/20 bg-destructive/10 p-6 text-sm text-destructive"
+              role="alert"
+            >
+              {error}
+            </div>
+          </div>
+        </section>
+      </>
+    );
+  }
 
   return (
     <>
@@ -70,7 +110,7 @@ const Projects = () => {
         keywords="projects, web, mobile, ai, iot, portfolio"
       />
       <section id="projects" className="py-24">
-        <div className="container mx-auto">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -78,11 +118,14 @@ const Projects = () => {
             transition={{ duration: 0.5 }}
             className="text-center"
           >
-            <h2 className="font-heading text-3xl font-bold md:text-4xl">
-              My Projects
+            <p className="mb-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+              Work
+            </p>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Selected Projects
             </h2>
-            <p className="mx-auto mt-4 max-w-3xl text-muted-foreground">
-              A selection of my work, from web apps to mobile solutions.
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
+              Things I've built and shipped.
             </p>
           </motion.div>
           <motion.div
@@ -96,7 +139,7 @@ const Projects = () => {
               <button
                 key={category}
                 onClick={() => handleFilter(category)}
-                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
                   activeCategory === category
                     ? "bg-primary text-primary-foreground"
                     : "bg-secondary text-secondary-foreground hover:bg-accent"
@@ -111,31 +154,34 @@ const Projects = () => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-100px" }}
-            className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+            className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
           >
             {filteredProjects.map((project) => (
               <motion.div
                 key={project.slug}
                 variants={itemVariants}
-                className="group overflow-hidden rounded-lg bg-secondary/50 transition-transform duration-300 hover:-translate-y-1"
+                className="group flex flex-col overflow-hidden rounded-xl border border-border transition-all hover:border-foreground/20 hover-lift"
               >
                 <img
                   src={project.thumbnail}
                   alt={project.name}
                   className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="p-6">
-                  <h3 className="font-heading text-xl font-bold">
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-xs text-muted-foreground">
+                    {project.category.replace("-", " / ")}
+                  </p>
+                  <h3 className="mt-2 text-lg font-semibold text-foreground">
                     {project.name}
                   </h3>
-                  <p className="mt-2 text-muted-foreground">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {project.summary}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.technologies.map((tech: string) => (
                       <span
                         key={tech}
-                        className="rounded-full bg-primary/10 px-2 py-1 text-xs text-primary"
+                        className="rounded-md bg-secondary px-2 py-1 text-xs text-muted-foreground"
                       >
                         {tech}
                       </span>
@@ -144,9 +190,9 @@ const Projects = () => {
                   <div className="mt-6">
                     <Link
                       to={`/projects/${project.slug}`}
-                      className="font-semibold text-primary hover:underline"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:opacity-80"
                     >
-                      View Details
+                      View Details <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
