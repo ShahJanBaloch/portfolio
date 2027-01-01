@@ -45,13 +45,15 @@ const SectionHeading = ({
     transition={{ duration: 0.6, ease: "easeOut" }}
     className="mb-12"
   >
-    <p className="mb-2 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+    <p className="mb-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">
       {eyebrow}
     </p>
     <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
       {title}
     </h2>
-    <p className="mt-3 text-muted-foreground">{description}</p>
+    <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
+      {description}
+    </p>
   </motion.div>
 );
 
@@ -128,30 +130,30 @@ export const Hero = () => {
               >
                 <span className="text-gradient-animated">Shah Jan</span>
               </h1>
-              <p className="mt-4 text-xl text-muted-foreground h-8">
+              <p className="mt-4 text-xl text-muted-foreground">
                 {displayText}
-                <span className={`${showCursor ? "opacity-100" : "opacity-0"} transition-opacity`}>|</span>
+                <span className={`ml-0.5 ${showCursor ? "opacity-100" : "opacity-0"} transition-opacity`}>|</span>
               </p>
-              <motion.p variants={itemFadeIn} className="mt-6 max-w-xl text-muted-foreground">
+              <motion.p variants={itemFadeIn} className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
                 I build web platforms, mobile applications, and AI integrations. Clean code, thoughtful design, and practical solutions.
               </motion.p>
 
-              <motion.div variants={itemFadeIn} className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
+              <motion.div variants={itemFadeIn} className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:opacity-90"
                 >
                   View Projects <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 text-sm font-medium text-foreground transition-all hover:bg-secondary"
+                  className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-all hover:bg-secondary"
                 >
                   Contact
                 </Link>
               </motion.div>
 
-              <motion.div variants={itemFadeIn} className="mt-8 flex justify-center gap-4 md:justify-start">
+              <motion.div variants={itemFadeIn} className="mt-8 flex justify-center gap-2 md:justify-start">
                 {socialLinks.map(({ label, href, icon: Icon }) => (
                   <a
                     key={label}
@@ -159,7 +161,7 @@ export const Hero = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-all hover:text-foreground"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-all hover:text-foreground hover:bg-accent"
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </a>
@@ -168,7 +170,7 @@ export const Hero = () => {
             </motion.div>
 
             <motion.div variants={itemFadeIn} className="relative flex-shrink-0">
-              <div className="relative h-64 w-64 overflow-hidden rounded-2xl bg-secondary sm:h-80 sm:w-80 float-subtle">
+              <div className="relative h-64 w-64 overflow-hidden rounded-xl bg-secondary sm:h-80 sm:w-80 float-subtle">
                 {profileImageAvailable ? (
                   <img
                     src={profileImage}
@@ -209,15 +211,15 @@ export const Hero = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex flex-col gap-4 rounded-xl border border-border p-6 sm:flex-row sm:items-center hover-lift"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-secondary">
-              <FiBookOpen className="h-6 w-6 text-muted-foreground" aria-hidden="true" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-secondary">
+              <FiBookOpen className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
             </div>
             <div className="flex-1">
-              <p className="text-sm text-muted-foreground">2021 — Present</p>
-              <h3 id="education-title" className="text-xl font-semibold text-foreground">
+              <p className="text-xs text-muted-foreground">2021 — Present</p>
+              <h3 id="education-title" className="text-lg font-semibold text-foreground">
                 BS in Computer Science
               </h3>
-              <p className="text-muted-foreground">University of Turbat</p>
+              <p className="text-sm text-muted-foreground">University of Turbat</p>
             </div>
           </motion.article>
         </div>
@@ -238,9 +240,10 @@ export const Hero = () => {
             Selected projects
           </h2>
           {projectsLoading ? (
-            <p className="text-sm text-muted-foreground" role="status">
+            <div className="flex items-center gap-3 text-sm text-muted-foreground" role="status">
+              <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"></div>
               Loading projects…
-            </p>
+            </div>
           ) : projectsError ? (
             <p
               className="rounded-xl border border-destructive/20 bg-destructive/10 p-6 text-sm text-destructive"
@@ -278,7 +281,7 @@ export const Hero = () => {
                   <h3 className="mt-2 text-lg font-semibold text-foreground">
                     {project.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm text-muted-foreground">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {project.shortDescription}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -334,9 +337,10 @@ export const Hero = () => {
             Awards and certificates
           </h2>
           {certificatesLoading ? (
-            <p className="text-sm text-muted-foreground" role="status">
+            <div className="flex items-center gap-3 text-sm text-muted-foreground" role="status">
+              <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"></div>
               Loading certificates…
-            </p>
+            </div>
           ) : certificatesError ? (
             <p
               className="rounded-xl border border-destructive/20 bg-destructive/10 p-6 text-sm text-destructive"
