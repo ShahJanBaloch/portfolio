@@ -11,7 +11,7 @@ interface GetCertificatesQuery {
 export const getCertificates = async (
   query: GetCertificatesQuery,
 ): Promise<ICertificate[]> => {
-  const { page = 1, limit = 10, category, search, sort } = query;
+  const { page = 1, limit = 50, category, search, sort } = query;
 
   const filter: Record<string, unknown> = {};
   if (category) filter.category = category;
