@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Award, Code2, Layers, Sparkles } from "lucide-react";
+import { ArrowUpRight, Award, Code2, Layers } from "lucide-react";
 import { Hero } from "../hero/Hero";
 import profileImage from "../../../../profile images/Shah Jan Profile Pic.jpg";
 import { useProjects } from "../../hooks/useProjects";
@@ -141,7 +141,7 @@ export function Home() {
           />
         ) : (
           <div className="grid gap-5 md:grid-cols-2">
-            {featured.map((project, index) => (
+            {featured.map((project) => (
               <Link
                 key={project._id}
                 to={`/projects/${project.slug}`}

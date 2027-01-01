@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Github, Linkedin, MessageCircle } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { socialLinks } from "../../lib/socials";
 import { siteConfig } from "../../lib/site-config";
-import { cn } from "../../lib/utils";
 
 const footerLinks = [
   { label: "Home", to: "/" },

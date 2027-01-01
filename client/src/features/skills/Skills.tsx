@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Code2, Search } from "lucide-react";
+import type { Skill } from "shared";
 import { motion } from "framer-motion";
 import { MetaTag } from "../../components/MetaTag";
 import { Section, SectionHeading } from "../../components/ui/Section";
@@ -17,7 +18,7 @@ const categoryLabels: Record<string, string> = {
   tools: "Tools",
 };
 
-const categoryOrder = ["frontend", "backend", "mobile", "data", "ai", "tools"];
+const categoryOrder: Skill["category"][] = [
 
 export function Skills() {
   const { skills, loading, error, reload } = useSkills();

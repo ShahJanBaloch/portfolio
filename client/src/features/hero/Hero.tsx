@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useTypewriter } from "../../hooks/useTypewriter";
 import profileImage from "../../../../profile images/Shah Jan Profile Pic.jpg";
 import { MetaTag } from "../../components/MetaTag";

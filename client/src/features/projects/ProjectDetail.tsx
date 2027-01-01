@@ -7,7 +7,6 @@ import { LoadingState, ErrorState } from "../../components/ui/States";
 import { useProject } from "../../hooks/useProject";
 import { TechBadge } from "../../components/ui/Badge";
 import { ButtonLink } from "../../components/ui/Button";
-import { cn } from "../../lib/utils";
 
 const categoryLabels: Record<string, string> = {
   web: "Web",
