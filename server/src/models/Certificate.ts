@@ -3,16 +3,22 @@ import { Schema, model, Document } from "mongoose";
 export interface ICertificate extends Document {
   title: string;
   issuer: string;
-  date: string;
-  url: string;
+  issueDate: string;
+  imageUrl?: string;
+  verificationUrl?: string;
+  description?: string;
+  category?: string;
 }
 
 const certificateSchema = new Schema(
   {
     title: { type: String, required: true },
     issuer: { type: String, required: true },
-    date: { type: String, required: true },
-    url: { type: String, required: true },
+    issueDate: { type: String, required: true },
+    imageUrl: { type: String },
+    verificationUrl: { type: String },
+    description: { type: String },
+    category: { type: String },
   },
   { timestamps: true },
 );
