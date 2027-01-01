@@ -1,128 +1,147 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FiMenu, FiX } from "react-icons/fi";
+import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "../ui/ThemeToggle";
-import { useScrambleText } from "../../hooks/useScrambleText";
+import { ButtonLink } from "../ui/Button";
+import { cn } from "../../lib/utils";
 
 const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Skills", href: "/skills" },
-  { name: "Projects", href: "/projects" },
-  { name: "Certificates", href: "/certificates" },
-  { name: "Contact", href: "/contact" },
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Work", to: "/projects" },
+  { label: "Skills", to: "/skills" },
+  { label: "Certificates", to: "/certificates" },
+  { label: "Contact", to: "/contact" },
 ];
 
-const NavLink = ({ name, href, isActive }: { name: string; href: string; isActive: boolean }) => {
-  const { displayText, handlers } = useScrambleText(name);
+export function Header() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  const isActive = (to: string) =>
+    to === "/" ? pathname === "/" : pathname.startsWith(to);
 
   return (
-    <Link
-      to={href}
-      {...handlers}
-      aria-label={name}
-      className={`px-4 py-2 text-sm font-medium transition-all duration-200 ${
-        isActive
-          ? "text-foreground"
-          : "text-muted-foreground hover:text-foreground"
-      }`}
-    >
-      {displayText}
-    </Link>
-  );
-};
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-wide items-center justify-between px-5 sm:px-8 lg:px-10">
+        <Link
+          to="/"
+          className="group flex items-center gap-2.5"
+          aria-label="Shah Jan — home"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-xs font-bold tracking-tight text-background dark:bg-white dark:text-black">
+            SJ
+          </span>
+          <span className="hidden flex-col leading-tight sm:flex">
+            <span className="text-sm font-semibold tracking-tight text-foreground">
+              Shah Jan
+            </span>
+            <span className="text-[11px] text-muted-foreground">
+              Full-Stack · Mobile · AI
+            </span>
+          </span>
+        </Link>
 
-const MobileNavLink = ({ name, href, isActive, onClick }: { name: string; href: string; isActive: boolean; onClick: () => void }) => {
-  const { displayText, handlers } = useScrambleText(name);
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+          {navLinks.map(({ label, to }) => {
+            const active = isActive(to);
+            return (
+              <Link
+                key={to}
+                to={to}
+                className={cn(
+                  "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                  active
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {label}
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3 -bottom-px h-px bg-cyan-600 dark:bg-cyan-400"
+                  />
+                ) : null}
+              </Link>
+            );
+          })}
+        </nav>
 
-  return (
-    <Link
-      to={href}
-      onClick={onClick}
-      {...handlers}
-      aria-label={name}
-      className={`rounded-lg px-4 py-3 text-sm font-medium transition-all ${
-        isActive ? "text-foreground bg-accent" : "text-muted-foreground hover:text-foreground"
-      }`}
-    >
-      {displayText}
-    </Link>
-  );
-};
-
-const Header = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
-
-  const isActive = (href: string) => {
-    if (href === "/") {
-      return location.pathname === "/";
-    }
-    return location.pathname.startsWith(href);
-  };
-
-  return (
-    <header className="fixed top-0 z-50 w-full glass border-b border-border">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <Link
-            to="/"
-            className="flex items-center gap-2 font-medium text-foreground transition-opacity hover:opacity-80"
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <ButtonLink to="/contact" size="sm" className="hidden md:inline-flex">
+            Let's talk
+          </ButtonLink>
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:hidden"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            onClick={() => setOpen((value) => !value)}
           >
-            <span className="text-lg font-semibold tracking-tight">SJ</span>
-          </Link>
-
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.name}
-                name={link.name}
-                href={link.href}
-                isActive={isActive(link.href)}
-              />
-            ))}
-            <div className="ml-2 pl-2 border-l border-border">
-              <ThemeToggle />
-            </div>
-          </nav>
-
-          <div className="flex items-center gap-2 md:hidden">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground"
-              aria-label={isOpen ? "Close main menu" : "Open main menu"}
-              aria-expanded={isOpen}
-              aria-controls="mobile-navigation"
-            >
-              {isOpen ? <FiX className="h-5 w-5" aria-hidden="true" /> : <FiMenu className="h-5 w-5" aria-hidden="true" />}
-            </button>
-          </div>
+            {open ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
 
-      {isOpen && (
-        <nav
+      {open ? (
+        <div
           id="mobile-navigation"
-          className="absolute top-full left-0 right-0 glass border-b border-border px-4 py-4 md:hidden"
+          role="dialog"
+          aria-modal="true"
           aria-label="Mobile navigation"
+          className="border-t border-border bg-background md:hidden"
         >
-          <div className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <MobileNavLink
-                key={link.name}
-                name={link.name}
-                href={link.href}
-                isActive={isActive(link.href)}
-                onClick={() => setIsOpen(false)}
-              />
-            ))}
-          </div>
-        </nav>
-      )}
+          <nav className="mx-auto flex max-w-wide flex-col gap-1 px-5 py-4">
+            {navLinks.map(({ label, to }) => {
+              const active = isActive(to);
+              return (
+                <Link
+                  key={to}
+                  to={to}
+                  className={cn(
+                    "rounded-lg px-3 py-3 text-base font-medium transition-colors",
+                    active
+                      ? "bg-secondary text-foreground"
+                      : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                  )}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+            <ButtonLink to="/contact" className="mt-2 w-full">
+              Let's talk
+            </ButtonLink>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
-};
+}
 
 export default Header;
