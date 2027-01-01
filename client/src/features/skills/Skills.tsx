@@ -1,214 +1,151 @@
+import { useMemo, useState } from "react";
+import { Code2, Search } from "lucide-react";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-import axios from "axios";
-import MetaTag from "../../components/MetaTag";
-import {
-  DiHtml5,
-  DiCss3,
-  DiJavascript1,
-  DiReact,
-  DiNodejs,
-  DiMongodb,
-  DiGit,
-  DiGithubBadge,
-  DiDotnet,
-} from "react-icons/di";
-import {
-  SiTailwindcss,
-  SiTypescript,
-  SiVuedotjs,
-  SiFastapi,
-  SiDjango,
-  SiFlutter,
-  SiDart,
-  SiMysql,
-  SiPostgresql,
-  SiSupabase,
-  SiOpencv,
-  SiVercel,
-  SiArduino,
-} from "react-icons/si";
-import type { Skill } from "shared";
+import { MetaTag } from "../../components/MetaTag";
+import { Section, SectionHeading } from "../../components/ui/Section";
+import { LoadingState, ErrorState, EmptyState } from "../../components/ui/States";
+import { useSkills } from "../../hooks/useSkills";
+import { TechBadge } from "../../components/ui/Badge";
+import { cn } from "../../lib/utils";
 
-const iconMap: Record<string, JSX.Element | null> = {
-  HTML: <DiHtml5 />,
-  CSS: <DiCss3 />,
-  "Tailwind CSS": <SiTailwindcss />,
-  JavaScript: <DiJavascript1 />,
-  TypeScript: <SiTypescript />,
-  React: <DiReact />,
-  "Vue.js": <SiVuedotjs />,
-  "Node.js": <DiNodejs />,
-  "Express.js": <DiNodejs />,
-  FastAPI: <SiFastapi />,
-  Django: <SiDjango />,
-  "ASP.NET Core": <DiDotnet />,
-  Flutter: <SiFlutter />,
-  Dart: <SiDart />,
-  MongoDB: <DiMongodb />,
-  MySQL: <SiMysql />,
-  PostgreSQL: <SiPostgresql />,
-  Supabase: <SiSupabase />,
-  "LLM/RAG": null,
-  "Vector Search": null,
-  "Agentic Workflows": null,
-  OpenCV: <SiOpencv />,
-  Git: <DiGit />,
-  GitHub: <DiGithubBadge />,
-  Vercel: <SiVercel />,
-  Arduino: <SiArduino />,
+const categoryLabels: Record<string, string> = {
+  frontend: "Frontend",
+  backend: "Backend",
+  mobile: "Mobile",
+  data: "Data",
+  ai: "AI & ML",
+  tools: "Tools",
 };
 
-const categories = [
-  "All",
-  "Frontend",
-  "Backend",
-  "Mobile",
-  "Data",
-  "AI",
-  "Tools",
-];
+const categoryOrder = ["frontend", "backend", "mobile", "data", "ai", "tools"];
 
-const staggerContainer = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.08 },
-  },
-};
-
-const itemFadeIn = {
-  hidden: { opacity: 0, y: 16 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
-};
-
-const Skills = () => {
-  const [skills, setSkills] = useState<Skill[]>([]);
-  const [filteredSkills, setFilteredSkills] = useState<Skill[]>([]);
+export function Skills() {
+  const { skills, loading, error, reload } = useSkills();
   const [activeCategory, setActiveCategory] = useState("All");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
 
-  useEffect(() => {
-    const fetchSkills = async () => {
-      try {
-        const response = await axios.get("/api/skills");
-        const skillData = response.data.data as Skill[];
-        setSkills(skillData);
-        setFilteredSkills(skillData);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to fetch skills");
-      } finally {
-        setLoading(false);
-      }
-    };
+  const categories = useMemo(() => {
+    const present = new Set(skills.map((skill) => skill.category));
+    return ["All", ...categoryOrder.filter((category) => present.has(category))];
+  }, [skills]);
 
-    fetchSkills();
-  }, []);
-
-  const handleFilter = (category: string) => {
-    setActiveCategory(category);
-    if (category === "All") {
-      setFilteredSkills(skills);
-    } else {
-      setFilteredSkills(skills.filter((skill) => skill.category === category));
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-24">
-        <div className="flex items-center gap-3 text-muted-foreground">
-          <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"></div>
-          <span className="text-sm">Loading skills…</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="rounded-xl border border-destructive/20 bg-destructive/10 p-6 text-sm text-destructive m-6" role="alert">
-        {error}
-      </div>
-    );
-  }
+  const filtered = useMemo(() => {
+    return skills.filter((skill) => {
+      const matchesCategory =
+        activeCategory === "All" || skill.category === activeCategory;
+      const matchesQuery =
+        query.trim() === "" ||
+        skill.name.toLowerCase().includes(query.trim().toLowerCase());
+      return matchesCategory && matchesQuery;
+    });
+  }, [skills, activeCategory, query]);
 
   return (
     <>
       <MetaTag
-        title="Skills - Shah Jan"
-        description="A list of Shah Jan's technical skills and toolkit."
+        title="Skills | Shah Jan"
+        description="The tools and technologies Shah Jan uses to build web platforms, mobile applications and AI systems."
         keywords="skills, toolkit, frontend, backend, mobile, data, ai, tools"
       />
-      <section id="skills" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="mb-10 text-center"
-          >
-            <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary">
-              Toolkit
-            </p>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Skills
-            </h2>
-            <p className="mt-3 text-base text-muted-foreground max-w-2xl mx-auto">
-              The tools and technologies I use to build things.
-            </p>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mb-10 flex flex-wrap justify-center gap-2"
-          >
+      <Section id="skills" className="pt-4 sm:pt-8">
+        <SectionHeading
+          eyebrow="Toolkit"
+          title="Skills and technologies."
+          description="Grouped by discipline. Each one is tied to shipped work rather than a checklist."
+        />
+
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-2">
             {categories.map((category) => (
               <button
                 key={category}
-                onClick={() => handleFilter(category)}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
+                type="button"
+                onClick={() => setActiveCategory(category)}
+                className={cn(
+                  "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
                   activeCategory === category
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-accent"
-                }`}
+                    ? "bg-foreground text-background dark:bg-white dark:text-black"
+                    : "bg-secondary text-muted-foreground hover:text-foreground",
+                )}
               >
-                {category}
+                {category === "All" ? "All" : categoryLabels[category]}
               </button>
             ))}
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-50px" }}
-            className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
-          >
-            {filteredSkills.map((skill) => (
-              <motion.article
-                key={skill.name}
-                variants={itemFadeIn}
-                whileHover={{ y: -3 }}
-                className="flex flex-col items-center rounded-xl border border-border bg-secondary/30 p-5 text-center transition-all duration-300 hover:border-primary/30 hover-lift"
-              >
-                <div className="mb-3 text-3xl text-muted-foreground transition-colors duration-300 group-hover:text-primary">
-                  {iconMap[skill.name] || <div className="h-8 w-8" />}
-                </div>
-                <h4 className="text-sm font-medium text-foreground">
-                  {skill.name}
-                </h4>
-              </motion.article>
-            ))}
-          </motion.div>
+          <div className="relative w-full sm:w-64">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search skills"
+              aria-label="Search skills"
+              className="w-full rounded-lg border border-border bg-secondary/60 py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-cyan-500 focus:outline-none"
+            />
+          </div>
         </div>
-      </section>
+
+        <div className="mt-8">
+          {loading ? (
+            <LoadingState label="Loading skills…" />
+          ) : error ? (
+            <ErrorState title="Skills unavailable" description={error} onRetry={reload} />
+          ) : filtered.length === 0 ? (
+            <EmptyState
+              icon={Code2}
+              title="No skills match"
+              description="Try a different category or search term, or check back once skills are published."
+            />
+          ) : (
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={{
+                hidden: {},
+                show: { transition: { staggerChildren: 0.04 } },
+              }}
+              className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
+            >
+              {filtered.map((skill) => (
+                <motion.article
+                  key={skill._id}
+                  variants={{
+                    hidden: { opacity: 0, y: 12 },
+                    show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
+                  }}
+                  whileHover={{ y: -3 }}
+                  className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card p-4 text-center transition-colors hover:border-cyan-500/40"
+                >
+                  <span className="text-2xl text-muted-foreground">
+                    <Code2 className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-sm font-medium text-foreground">
+                    {skill.name}
+                  </h3>
+                  <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                    {categoryLabels[skill.category]}
+                  </span>
+                </motion.article>
+              ))}
+            </motion.div>
+          )}
+        </div>
+
+        {!loading && !error && skills.length > 0 ? (
+          <p className="mt-8 text-center text-xs text-muted-foreground">
+            {skills.length} technologies across {new Set(skills.map((s) => s.category)).size}{" "}
+            disciplines.
+          </p>
+        ) : null}
+      </Section>
     </>
   );
-};
+}
 
 export default Skills;
