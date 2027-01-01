@@ -6,7 +6,6 @@ import { MetaTag } from "../../components/MetaTag";
 import { Section, SectionHeading } from "../../components/ui/Section";
 import { LoadingState, ErrorState, EmptyState } from "../../components/ui/States";
 import { useSkills } from "../../hooks/useSkills";
-import { TechBadge } from "../../components/ui/Badge";
 import { cn } from "../../lib/utils";
 
 const categoryLabels: Record<string, string> = {
@@ -19,6 +18,13 @@ const categoryLabels: Record<string, string> = {
 };
 
 const categoryOrder: Skill["category"][] = [
+  "frontend",
+  "backend",
+  "mobile",
+  "data",
+  "ai",
+  "tools",
+];
 
 export function Skills() {
   const { skills, loading, error, reload } = useSkills();
