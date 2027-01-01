@@ -1,48 +1,23 @@
-import { FiMoon, FiSun, FiMonitor } from "react-icons/fi";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 
 export function ThemeToggle() {
-  const { setTheme, resolvedTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   return (
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger asChild>
-        <button
-          className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all hover:text-foreground"
-          aria-label="Toggle theme"
-        >
-          <FiSun className={`h-5 w-5 transition-all duration-300 ${resolvedTheme === 'light' ? 'rotate-0 scale-100' : '-rotate-90 scale-0'}`} />
-          <FiMoon className={`absolute h-5 w-5 transition-all duration-300 ${resolvedTheme === 'dark' ? 'rotate-0 scale-100' : 'rotate-90 scale-0'}`} />
-        </button>
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Content
-        className="absolute right-0 mt-2 w-40 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"
-        align="end"
-        sideOffset={8}
-      >
-        <DropdownMenu.Item
-          className="relative flex cursor-default select-none items-center gap-2 rounded-md px-3 py-2 text-sm outline-none transition-colors hover:bg-accent"
-          onClick={() => setTheme("light")}
-        >
-          <FiSun className="h-4 w-4" />
-          Light
-        </DropdownMenu.Item>
-        <DropdownMenu.Item
-          className="relative flex cursor-default select-none items-center gap-2 rounded-md px-3 py-2 text-sm outline-none transition-colors hover:bg-accent"
-          onClick={() => setTheme("dark")}
-        >
-          <FiMoon className="h-4 w-4" />
-          Dark
-        </DropdownMenu.Item>
-        <DropdownMenu.Item
-          className="relative flex cursor-default select-none items-center gap-2 rounded-md px-3 py-2 text-sm outline-none transition-colors hover:bg-accent"
-          onClick={() => setTheme("system")}
-        >
-          <FiMonitor className="h-4 w-4" />
-          System
-        </DropdownMenu.Item>
-      </DropdownMenu.Content>
-    </DropdownMenu.Root>
+    <button
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
+    >
+      {isDark ? (
+        <Sun className="h-4 w-4" aria-hidden="true" />
+      ) : (
+        <Moon className="h-4 w-4" aria-hidden="true" />
+      )}
+    </button>
   );
 }
