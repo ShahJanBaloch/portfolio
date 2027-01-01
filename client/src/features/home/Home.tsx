@@ -141,7 +141,7 @@ export function Home() {
           />
         ) : (
           <div className="grid gap-5 md:grid-cols-2">
-            {featured.map((project) => (
+            {featured.map((project, index) => (
               <Link
                 key={project._id}
                 to={`/projects/${project.slug}`}
@@ -280,7 +280,7 @@ export function Home() {
           description="From web fundamentals to full-stack products and applied AI — one project at a time."
         />
         <ol className="relative border-l border-border pl-6 sm:pl-8">
-          {journey.map((item, index) => (
+          {journey.map((item) => (
             <li key={item.year} className="relative pb-8 last:pb-0">
               <span
                 aria-hidden="true"
