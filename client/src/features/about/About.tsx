@@ -1,13 +1,9 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight, Code2, GraduationCap, Layers, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowUpRight, Code2, GraduationCap, MapPin } from "lucide-react";
 import profileImage from "../../../profile images/Shah Jan Profile Pic.jpg";
 import { MetaTag } from "../../components/MetaTag";
 import { Section, SectionHeading } from "../../components/ui/Section";
-import { Reveal } from "../../components/ui/Reveal";
 import { ButtonLink } from "../../components/ui/Button";
 import { TechBadge } from "../../components/ui/Badge";
-import { siteConfig } from "../../lib/site-config";
 
 const timeline = [
   {
