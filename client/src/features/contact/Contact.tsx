@@ -79,7 +79,7 @@ const Contact = () => {
           </motion.div>
 
           <div className="mx-auto mt-12 max-w-lg">
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               <div>
                 <label htmlFor="name" className="sr-only">
                   Name
@@ -87,11 +87,11 @@ const Contact = () => {
                 <input
                   {...register("name")}
                   id="name"
-                  placeholder="Name"
-                  className="w-full rounded-md bg-secondary px-4 py-3 text-foreground focus:ring-primary"
+                  placeholder="Your name"
+                  className="input-base"
                 />
                 {errors.name && (
-                  <p className="mt-1 text-sm text-destructive">
+                  <p className="mt-1.5 text-sm text-destructive">
                     {errors.name.message}
                   </p>
                 )}
@@ -103,11 +103,12 @@ const Contact = () => {
                 <input
                   {...register("email")}
                   id="email"
-                  placeholder="Email"
-                  className="w-full rounded-md bg-secondary px-4 py-3 text-foreground focus:ring-primary"
+                  type="email"
+                  placeholder="your@email.com"
+                  className="input-base"
                 />
                 {errors.email && (
-                  <p className="mt-1 text-sm text-destructive">
+                  <p className="mt-1.5 text-sm text-destructive">
                     {errors.email.message}
                   </p>
                 )}
@@ -119,11 +120,11 @@ const Contact = () => {
                 <input
                   {...register("subject")}
                   id="subject"
-                  placeholder="Subject"
-                  className="w-full rounded-md bg-secondary px-4 py-3 text-foreground focus:ring-primary"
+                  placeholder="What's this about?"
+                  className="input-base"
                 />
                 {errors.subject && (
-                  <p className="mt-1 text-sm text-destructive">
+                  <p className="mt-1.5 text-sm text-destructive">
                     {errors.subject.message}
                   </p>
                 )}
@@ -135,12 +136,12 @@ const Contact = () => {
                 <textarea
                   {...register("message")}
                   id="message"
-                  placeholder="Message"
                   rows={5}
-                  className="w-full rounded-md bg-secondary px-4 py-3 text-foreground focus:ring-primary"
+                  placeholder="Your message..."
+                  className="input-base resize-none"
                 />
                 {errors.message && (
-                  <p className="mt-1 text-sm text-destructive">
+                  <p className="mt-1.5 text-sm text-destructive">
                     {errors.message.message}
                   </p>
                 )}
@@ -155,19 +156,23 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={formState.loading}
-                className="w-full rounded-md bg-primary px-8 py-3 font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+                className="w-full rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all hover:opacity-90 disabled:opacity-50"
               >
                 {formState.loading ? "Sending..." : "Send Message"}
               </button>
               {formState.success && (
-                <p className="text-center text-sm text-green-500">
-                  Message sent successfully!
-                </p>
+                <div className="rounded-lg border border-green-500/20 bg-green-500/10 p-4 text-center">
+                  <p className="text-sm text-green-500">
+                    Message sent successfully! I'll get back to you soon.
+                  </p>
+                </div>
               )}
               {formState.error && (
-                <p className="text-center text-sm text-destructive">
-                  {formState.error}
-                </p>
+                <div className="rounded-lg border border-destructive/20 bg-destructive/10 p-4 text-center">
+                  <p className="text-sm text-destructive">
+                    {formState.error}
+                  </p>
+                </div>
               )}
             </form>
           </div>

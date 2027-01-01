@@ -26,8 +26,34 @@ const Certificates = () => {
     fetchCertificates();
   }, []);
 
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
+  if (loading) return (
+    <section id="certificates" className="py-24">
+      <div className="container mx-auto">
+        <div className="text-center">
+          <h2 className="font-heading text-3xl font-bold md:text-4xl">Certificates & Awards</h2>
+          <p className="mx-auto mt-4 max-w-3xl text-muted-foreground">A collection of my certifications and professional recognitions.</p>
+        </div>
+        <div className="mt-12 flex items-center justify-center py-12">
+          <div className="flex items-center gap-3 text-muted-foreground">
+            <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"></div>
+            <span>Loading certificates...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+  if (error) return (
+    <section id="certificates" className="py-24">
+      <div className="container mx-auto">
+        <div className="text-center">
+          <h2 className="font-heading text-3xl font-bold md:text-4xl">Certificates & Awards</h2>
+        </div>
+        <div className="mt-12 mx-auto max-w-md rounded-xl border border-destructive/20 bg-destructive/10 p-6 text-center">
+          <p className="text-sm text-destructive">{error}</p>
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { useScrambleText } from "../../hooks/useScrambleText";
 
 const socialLinks = [
   {
@@ -19,6 +20,19 @@ const socialLinks = [
   },
 ];
 
+const FooterLink = ({ name, href }: { name: string; href: string }) => {
+  const { displayText, handlers } = useScrambleText(name);
+  return (
+    <Link
+      to={href}
+      {...handlers}
+      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+    >
+      {displayText}
+    </Link>
+  );
+};
+
 const Footer = () => (
   <footer className="mt-auto border-t border-border bg-background">
     <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
@@ -35,27 +49,15 @@ const Footer = () => (
         <nav className="grid grid-cols-2 gap-8 sm:grid-cols-3" aria-label="Footer navigation">
           <div className="flex flex-col gap-3">
             <p className="text-sm font-medium text-foreground">Navigation</p>
-            <Link to="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Home
-            </Link>
-            <Link to="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              About
-            </Link>
-            <Link to="/projects" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Projects
-            </Link>
+            <FooterLink name="Home" href="/" />
+            <FooterLink name="About" href="/about" />
+            <FooterLink name="Projects" href="/projects" />
           </div>
           <div className="flex flex-col gap-3">
             <p className="text-sm font-medium text-foreground">More</p>
-            <Link to="/skills" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Skills
-            </Link>
-            <Link to="/certificates" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Certificates
-            </Link>
-            <Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Contact
-            </Link>
+            <FooterLink name="Skills" href="/skills" />
+            <FooterLink name="Certificates" href="/certificates" />
+            <FooterLink name="Contact" href="/contact" />
           </div>
         </nav>
 
@@ -67,7 +69,7 @@ const Footer = () => (
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-all hover:text-foreground"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-all hover:text-foreground hover:bg-accent"
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
             </a>
