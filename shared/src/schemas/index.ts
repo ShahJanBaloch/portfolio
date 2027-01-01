@@ -22,14 +22,21 @@ export const skillSchema = z.object({
   _id: z.string(),
   name: z.string(),
   category: z.enum(['frontend', 'backend', 'mobile', 'data', 'ai', 'tools']),
+  description: z.string().optional(),
+  icon: z.string().optional(),
+  displayOrder: z.number().optional(),
+  published: z.boolean().optional(),
 });
 
 export const certificateSchema = z.object({
   _id: z.string(),
   title: z.string(),
   issuer: z.string(),
-  date: z.string(),
-  url: z.string().url(),
+  issueDate: z.string(),
+  imageUrl: z.string().url().optional(),
+  verificationUrl: z.string().url().optional(),
+  description: z.string().optional(),
+  category: z.string().optional(),
 });
 
 export const contactMessageSchema = z.object({
