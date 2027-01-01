@@ -61,7 +61,7 @@ const Footer = () => (
           </div>
         </nav>
 
-        <div className="flex items-start gap-3">
+        <div className="flex items-start gap-2">
           {socialLinks.map(({ label, href, icon: Icon }) => (
             <a
               key={label}
