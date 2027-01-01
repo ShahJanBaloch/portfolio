@@ -1,27 +1,19 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
+import { SkipLink } from "../ui/SkipLink";
 
-const Layout = () => {
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
-
+export function Layout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-background">
+      <SkipLink />
       <Header />
-      <main
-        className={
-          isHome
-            ? "w-full flex-grow pt-24"
-            : "container mx-auto flex-grow px-4 py-8 pt-24 sm:px-6 lg:px-8"
-        }
-      >
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none pt-16">
         <Outlet />
       </main>
-
       <Footer />
     </div>
   );
-};
+}
 
 export default Layout;
