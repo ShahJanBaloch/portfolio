@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
-import { FiArrowUpRight, FiAward, FiBookOpen, FiCode } from "react-icons/fi";
+import { FiArrowUpRight, FiAward, FiBookOpen, FiCode, FiMapPin } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import type { Certificate, Project } from "shared";
@@ -39,19 +39,19 @@ const SectionHeading = ({
   description: string;
 }) => (
   <motion.div
-    initial={{ opacity: 0, y: 20 }}
+    initial={{ opacity: 0, y: 12 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-100px" }}
-    transition={{ duration: 0.6, ease: "easeOut" }}
-    className="mb-12"
+    transition={{ duration: 0.5, ease: "easeOut" }}
+    className="mb-10"
   >
-    <p className="mb-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+    <p className="mb-2 text-xs font-medium uppercase tracking-widest text-primary">
       {eyebrow}
     </p>
     <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
       {title}
     </h2>
-    <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
+    <p className="mt-3 text-base text-muted-foreground max-w-2xl">
       {description}
     </p>
   </motion.div>
@@ -60,13 +60,13 @@ const SectionHeading = ({
 const staggerContainer = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.1 },
+    transition: { staggerChildren: 0.08 },
   },
 };
 
 const itemFadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
 };
 
 export const Hero = () => {
@@ -113,7 +113,7 @@ export const Hero = () => {
 
       <section
         id="home"
-        className="scroll-mt-20 py-16 sm:py-24 lg:py-32"
+        className="scroll-mt-20 py-20 sm:py-28 lg:py-36"
         aria-labelledby="home-title"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -121,20 +121,24 @@ export const Hero = () => {
             initial="hidden"
             animate="show"
             variants={staggerContainer}
-            className="flex flex-col-reverse items-center gap-12 md:flex-row md:items-start md:gap-16"
+            className="flex flex-col-reverse items-center gap-14 md:flex-row md:items-center md:gap-20"
           >
             <motion.div variants={itemFadeIn} className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3 py-1 text-xs text-muted-foreground mb-6">
+                <FiMapPin className="h-3 w-3" />
+                Turbat, Pakistan
+              </div>
               <h1
                 id="home-title"
                 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
               >
                 <span className="text-gradient-animated">Shah Jan</span>
               </h1>
-              <p className="mt-4 text-xl text-muted-foreground">
+              <p className="mt-3 text-xl text-muted-foreground h-8">
                 {displayText}
-                <span className={`ml-0.5 ${showCursor ? "opacity-100" : "opacity-0"} transition-opacity`}>|</span>
+                <span className={`${showCursor ? "opacity-100" : "opacity-0"} transition-opacity`}>|</span>
               </p>
-              <motion.p variants={itemFadeIn} className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+              <motion.p variants={itemFadeIn} className="mt-5 max-w-xl text-base text-muted-foreground leading-relaxed">
                 I build web platforms, mobile applications, and AI integrations. Clean code, thoughtful design, and practical solutions.
               </motion.p>
 
@@ -153,7 +157,7 @@ export const Hero = () => {
                 </Link>
               </motion.div>
 
-              <motion.div variants={itemFadeIn} className="mt-8 flex justify-center gap-2 md:justify-start">
+              <motion.div variants={itemFadeIn} className="mt-6 flex justify-center gap-2 md:justify-start">
                 {socialLinks.map(({ label, href, icon: Icon }) => (
                   <a
                     key={label}
@@ -161,16 +165,16 @@ export const Hero = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-all hover:text-foreground hover:bg-accent"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-all hover:text-foreground hover:bg-secondary"
                   >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                    <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                   </a>
                 ))}
               </motion.div>
             </motion.div>
 
             <motion.div variants={itemFadeIn} className="relative flex-shrink-0">
-              <div className="relative h-64 w-64 overflow-hidden rounded-xl bg-secondary sm:h-80 sm:w-80 float-subtle">
+              <div className="relative h-64 w-64 overflow-hidden rounded-2xl bg-secondary sm:h-80 sm:w-80 float-subtle border border-border">
                 {profileImageAvailable ? (
                   <img
                     src={profileImage}
@@ -195,7 +199,7 @@ export const Hero = () => {
 
       <section
         id="education"
-        className="scroll-mt-20 border-t border-border py-16 sm:py-24"
+        className="scroll-mt-20 border-t border-border py-16 sm:py-20"
         aria-labelledby="education-title"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -205,14 +209,14 @@ export const Hero = () => {
             description="Learning the fundamentals behind every line of code."
           />
           <motion.article
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-col gap-4 rounded-xl border border-border p-6 sm:flex-row sm:items-center hover-lift"
+            className="flex flex-col gap-4 rounded-xl border border-border p-5 sm:flex-row sm:items-center hover-lift bg-secondary/30"
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-secondary">
-              <FiBookOpen className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+              <FiBookOpen className="h-5 w-5 text-primary" aria-hidden="true" />
             </div>
             <div className="flex-1">
               <p className="text-xs text-muted-foreground">2021 — Present</p>
@@ -227,7 +231,7 @@ export const Hero = () => {
 
       <section
         id="projects"
-        className="scroll-mt-20 border-t border-border py-16 sm:py-24"
+        className="scroll-mt-20 border-t border-border py-16 sm:py-20"
         aria-labelledby="projects-title"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -240,13 +244,15 @@ export const Hero = () => {
             Selected projects
           </h2>
           {projectsLoading ? (
-            <div className="flex items-center gap-3 text-sm text-muted-foreground" role="status">
-              <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"></div>
-              Loading projects…
+            <div className="flex items-center justify-center py-12">
+              <div className="flex items-center gap-3 text-muted-foreground">
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"></div>
+                <span className="text-sm">Loading projects…</span>
+              </div>
             </div>
           ) : projectsError ? (
             <p
-              className="rounded-xl border border-destructive/20 bg-destructive/10 p-6 text-sm text-destructive"
+              className="rounded-xl border border-destructive/20 bg-destructive/10 p-5 text-sm text-destructive"
               role="alert"
             >
               Projects couldn't be loaded right now. Please try again later or
@@ -262,33 +268,33 @@ export const Hero = () => {
               whileInView="show"
               viewport={{ once: true, margin: "-50px" }}
               variants={staggerContainer}
-              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+              className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
             >
               {projects.map((project) => (
                 <motion.article
                   key={project._id}
                   variants={itemFadeIn}
-                  className="group flex flex-col rounded-xl border border-border p-6 transition-all hover:border-foreground/20 hover-lift"
+                  className="group flex flex-col rounded-xl border border-border p-5 transition-all hover:border-primary/30 hover-lift bg-secondary/30"
                 >
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary">
-                      <FiCode className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
+                      <FiCode className="h-4.5 w-4.5 text-primary" aria-hidden="true" />
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground">
                     {project.category.replace("-", " / ")}
                   </p>
-                  <h3 className="mt-2 text-lg font-semibold text-foreground">
+                  <h3 className="mt-1.5 text-lg font-semibold text-foreground">
                     {project.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 flex-1 text-sm text-muted-foreground leading-relaxed">
                     {project.shortDescription}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-1.5">
                     {project.technologies.slice(0, 3).map((technology: string) => (
                       <span
                         key={technology}
-                        className="rounded-md bg-secondary px-2 py-1 text-xs text-muted-foreground"
+                        className="rounded-md bg-primary/10 px-2 py-1 text-xs text-primary"
                       >
                         {technology}
                       </span>
@@ -296,7 +302,7 @@ export const Hero = () => {
                   </div>
                   <Link
                     to={`/projects/${project.slug}`}
-                    className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-foreground hover:opacity-80"
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:opacity-80"
                   >
                     View <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
@@ -313,7 +319,7 @@ export const Hero = () => {
               </p>
               <Link
                 to="/projects"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-foreground hover:opacity-80"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:opacity-80"
               >
                 Browse Projects <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -324,7 +330,7 @@ export const Hero = () => {
 
       <section
         id="awards"
-        className="scroll-mt-20 border-t border-border py-16 sm:py-24"
+        className="scroll-mt-20 border-t border-border py-16 sm:py-20"
         aria-labelledby="awards-title"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -337,13 +343,15 @@ export const Hero = () => {
             Awards and certificates
           </h2>
           {certificatesLoading ? (
-            <div className="flex items-center gap-3 text-sm text-muted-foreground" role="status">
-              <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"></div>
-              Loading certificates…
+            <div className="flex items-center justify-center py-12">
+              <div className="flex items-center gap-3 text-muted-foreground">
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-border border-t-primary"></div>
+                <span className="text-sm">Loading certificates…</span>
+              </div>
             </div>
           ) : certificatesError ? (
             <p
-              className="rounded-xl border border-destructive/20 bg-destructive/10 p-6 text-sm text-destructive"
+              className="rounded-xl border border-destructive/20 bg-destructive/10 p-5 text-sm text-destructive"
               role="alert"
             >
               Certificates couldn't be loaded right now. Please try again later
@@ -365,26 +373,26 @@ export const Hero = () => {
                 <motion.article
                   key={certificate._id}
                   variants={itemFadeIn}
-                  className="flex gap-4 rounded-xl border border-border p-5 transition-all hover:border-foreground/20 hover-lift"
+                  className="flex gap-4 rounded-xl border border-border p-4 transition-all hover:border-primary/30 hover-lift bg-secondary/30"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary">
-                    <FiAward className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <FiAward className="h-4.5 w-4.5 text-primary" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <h3 className="font-semibold text-foreground">
                       {certificate.title}
                     </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <p className="mt-0.5 text-sm text-muted-foreground">
                       {certificate.issuer}
                     </p>
-                    <p className="mt-2 text-xs text-muted-foreground">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       {certificate.date}
                     </p>
                     <a
                       href={certificate.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-foreground hover:opacity-80"
+                      className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:opacity-80"
                     >
                       View <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
