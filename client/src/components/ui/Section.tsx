@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 type Align = "left" | "center";
@@ -75,17 +74,5 @@ export function SectionHeading({
       ) : null}
       {children}
     </motion.div>
-  );
-}
-
-export function SectionHeadingLink({ children }: { children: ReactNode }) {
-  return (
-    <a
-      href="#"
-      className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:opacity-70"
-    >
-      {children}
-      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-    </a>
   );
 }
