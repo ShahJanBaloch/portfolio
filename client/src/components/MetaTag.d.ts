@@ -1,11 +1,10 @@
 type MetaTagProps = {
-  title: string;
-  description: string;
-  keywords: string;
+    title: string;
+    description: string;
+    keywords?: string;
+    image?: string;
+    type?: "website" | "article";
+    noindex?: boolean;
 };
-declare const MetaTag: ({
-  title,
-  description,
-  keywords,
-}: MetaTagProps) => import("react").JSX.Element;
+export declare function MetaTag({ title, description, keywords, image, type, noindex, }: MetaTagProps): import("react").JSX.Element;
 export default MetaTag;
