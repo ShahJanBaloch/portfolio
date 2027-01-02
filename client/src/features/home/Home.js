@@ -1,0 +1,81 @@
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Award, Code2, Layers } from "lucide-react";
+import { Hero } from "../hero/Hero";
+import profileImage from "../../../../profile images/Shah Jan Profile Pic.jpg";
+import { useProjects } from "../../hooks/useProjects";
+import { useSkills } from "../../hooks/useSkills";
+import { useCertificates } from "../../hooks/useCertificates";
+import { Section, SectionHeading } from "../../components/ui/Section";
+import { Reveal } from "../../components/ui/Reveal";
+import { LoadingState, ErrorState, EmptyState } from "../../components/ui/States";
+import { ButtonLink } from "../../components/ui/Button";
+import { TechBadge } from "../../components/ui/Badge";
+import { cn } from "../../lib/utils";
+import { siteConfig } from "../../lib/site-config";
+const categoryLabels = {
+    web: "Web",
+    mobile: "Mobile",
+    "ai-iot": "AI / IoT",
+};
+const skillCategoryLabels = {
+    frontend: "Frontend",
+    backend: "Backend",
+    mobile: "Mobile",
+    data: "Data",
+    ai: "AI & ML",
+    tools: "Tools",
+};
+const journey = [
+    {
+        year: "2021",
+        title: "Started Computer Science",
+        body: "Began a BS in Computer Science at the University of Turbat.",
+    },
+    {
+        year: "2022",
+        title: "Web foundations",
+        body: "HTML, CSS and JavaScript, building responsive pages and a university portal.",
+    },
+    {
+        year: "2023",
+        title: "Full-stack engineering",
+        body: "React, TypeScript, Node.js and MongoDB; shipped the DTAN marketplace and Baloch-RAAHNUMA.",
+    },
+    {
+        year: "2024",
+        title: "Mobile and applied AI",
+        body: "Flutter and Dart for mobile products; computer-vision work with OpenCV.",
+    },
+    {
+        year: "2026",
+        title: "A year of shipping",
+        body: "GuardianX, Baloch Vehicle Service, an NSCT prompt-engineering platform and this portfolio.",
+    },
+    {
+        year: "2027",
+        title: "Now",
+        body: "Completing the degree and taking on selective collaboration.",
+    },
+];
+function ProjectCover({ project, compact = false }) {
+    if (project.thumbnail) {
+        return (_jsx("img", { src: project.thumbnail, alt: "", "aria-hidden": "true", loading: "lazy", decoding: "async", className: "h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" }));
+    }
+    return (_jsxs("div", { "aria-hidden": "true", className: cn("relative h-full w-full overflow-hidden bg-gradient-to-br from-cyan-500/15 via-background to-violet-500/15", compact ? "aspect-[16/9]" : "aspect-[4/3]"), children: [_jsx("div", { className: "absolute inset-0 bg-grid opacity-40" }), _jsx("span", { className: "absolute bottom-3 left-4 text-6xl font-semibold tracking-tight text-foreground/10 sm:text-7xl", children: project.title.slice(0, 2).toUpperCase() }), _jsx("span", { className: "absolute left-4 top-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground", children: categoryLabels[project.category] ?? project.category })] }));
+}
+export function Home() {
+    const { projects, loading: projectsLoading, error: projectsError, reload: reloadProjects } = useProjects();
+    const { skills, loading: skillsLoading, error: skillsError, reload: reloadSkills } = useSkills();
+    const { certificates, loading: certificatesLoading, error: certificatesError, reload: reloadCertificates } = useCertificates();
+    const featured = (projects.filter((project) => project.featured).length
+        ? projects.filter((project) => project.featured)
+        : projects).slice(0, 3);
+    const groupedSkills = Object.entries(skills.reduce((acc, skill) => {
+        acc[skill.category] = acc[skill.category] ?? [];
+        acc[skill.category].push(skill.name);
+        return acc;
+    }, {})).sort(([a], [b]) => a.localeCompare(b));
+    return (_jsxs(_Fragment, { children: [_jsx(Hero, {}), _jsxs(Section, { id: "featured-work", "aria-labelledby": "featured-work-title", children: [_jsx(SectionHeading, { eyebrow: "Selected work", title: _jsxs(_Fragment, { children: ["Things I've built and", " ", _jsx("span", { className: "text-gradient", children: "shipped." })] }), description: "Production web platforms, mobile applications and applied AI systems \u2014 each with a real problem, a real solution and a public repository.", titleId: "featured-work-title" }), projectsLoading ? (_jsx(LoadingState, { label: "Loading projects\u2026" })) : projectsError ? (_jsx(ErrorState, { title: "Projects unavailable", description: projectsError, onRetry: reloadProjects })) : featured.length === 0 ? (_jsx(EmptyState, { icon: Code2, title: "Work is on the way", description: "New projects will appear here as they are published through the admin dashboard." })) : (_jsx("div", { className: "grid gap-5 md:grid-cols-2", children: featured.map((project, index) => (_jsxs(Link, { to: `/projects/${project.slug}`, className: cn("group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-500/40 hover:shadow-xl hover:shadow-cyan-500/5", index === 0 ? "md:col-span-2 md:grid md:grid-cols-[1.05fr_1fr]" : ""), children: [_jsx("div", { className: cn("overflow-hidden", index === 0 ? "aspect-[16/10] md:aspect-auto" : "aspect-[16/9]"), children: _jsx(ProjectCover, { project: project, compact: index !== 0 }) }), _jsxs("div", { className: "flex flex-col p-5 sm:p-6", children: [_jsxs("div", { className: "flex items-center justify-between gap-3", children: [_jsx("span", { className: "text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground", children: categoryLabels[project.category] ?? project.category }), _jsxs("span", { className: "text-xs text-muted-foreground", children: [project.technologies.length, " technologies"] })] }), _jsx("h3", { className: "mt-3 text-xl font-semibold tracking-tight text-foreground sm:text-2xl", children: project.title }), _jsx("p", { className: "mt-2 flex-1 text-sm leading-relaxed text-muted-foreground", children: project.shortDescription }), _jsx("div", { className: "mt-4 flex flex-wrap gap-1.5", children: project.technologies.slice(0, index === 0 ? 5 : 4).map((technology) => (_jsx(TechBadge, { children: technology }, technology))) }), _jsxs("span", { className: "mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground", children: ["View case study", _jsx(ArrowUpRight, { className: "h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5", "aria-hidden": "true" })] })] })] }, project._id))) })), !projectsLoading && !projectsError && projects.length > featured.length ? (_jsx("div", { className: "mt-8 text-center", children: _jsxs(ButtonLink, { to: "/projects", variant: "outline", size: "sm", children: ["Browse all ", projects.length, " projects"] }) })) : null] }), _jsx(Section, { id: "about-teaser", className: "border-t border-border", children: _jsxs("div", { className: "grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-center", children: [_jsxs(Reveal, { className: "relative", children: [_jsx("div", { className: "aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-secondary", children: _jsx("img", { src: profileImage, alt: "Portrait of Shah Jan", className: "h-full w-full object-cover", loading: "lazy", decoding: "async" }) }), _jsxs("div", { className: "absolute -bottom-5 -right-5 hidden rounded-2xl border border-border bg-card/90 px-4 py-3 text-sm shadow-lg backdrop-blur sm:block", children: [_jsx("p", { className: "font-medium text-foreground", children: "Available for" }), _jsx("p", { className: "text-xs text-muted-foreground", children: "selective collaborations" })] })] }), _jsxs(Reveal, { delay: 0.1, children: [_jsx("p", { className: "text-xs font-medium uppercase tracking-[0.22em] text-cyan-700 dark:text-cyan-400", children: "About" }), _jsx("h2", { className: "mt-4 text-3xl font-semibold tracking-tight sm:text-4xl", children: "Building software close to the problem." }), _jsxs("div", { className: "mt-5 space-y-4 text-base leading-relaxed text-muted-foreground", children: [_jsx("p", { children: "I'm Shah Jan, a full-stack, mobile and AI engineer based in Turbat, Pakistan, and a BS Computer Science student at the University of Turbat. I work across the stack \u2014 React and TypeScript frontends, Node.js and Python services, Flutter mobile apps and applied AI with computer vision." }), _jsx("p", { children: "My projects are small-to-medium products with real users and real constraints: a marketplace for Balochi artisans, a smart security system, a vehicle-service mobile app and an opportunities platform for Balochistan youth." })] }), _jsxs("dl", { className: "mt-6 grid grid-cols-2 gap-4 border-y border-border py-5 text-sm", children: [_jsxs("div", { children: [_jsx("dt", { className: "text-muted-foreground", children: "Education" }), _jsx("dd", { className: "mt-1 font-medium text-foreground", children: "BS Computer Science" })] }), _jsxs("div", { children: [_jsx("dt", { className: "text-muted-foreground", children: "University" }), _jsx("dd", { className: "mt-1 font-medium text-foreground", children: "University of Turbat" })] }), _jsxs("div", { children: [_jsx("dt", { className: "text-muted-foreground", children: "Location" }), _jsx("dd", { className: "mt-1 font-medium text-foreground", children: "Turbat, Pakistan" })] }), _jsxs("div", { children: [_jsx("dt", { className: "text-muted-foreground", children: "Focus" }), _jsx("dd", { className: "mt-1 font-medium text-foreground", children: "Web \u00B7 Mobile \u00B7 AI" })] })] }), _jsx("div", { className: "mt-7", children: _jsxs(ButtonLink, { to: "/about", variant: "outline", size: "sm", children: ["More about me", _jsx(ArrowUpRight, { className: "h-4 w-4", "aria-hidden": "true" })] }) })] })] }) }), _jsxs(Section, { id: "journey", className: "border-t border-border bg-secondary/30", children: [_jsx(SectionHeading, { eyebrow: "Journey", title: "How the work has evolved.", description: "From web fundamentals to full-stack products and applied AI \u2014 one project at a time." }), _jsx("ol", { className: "relative border-l border-border pl-6 sm:pl-8", children: journey.map((item) => (_jsxs("li", { className: "relative pb-8 last:pb-0", children: [_jsx("span", { "aria-hidden": "true", className: "absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-background bg-cyan-600 dark:bg-cyan-400" }), _jsxs("div", { className: "flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-6", children: [_jsx("span", { className: "text-sm font-medium text-cyan-700 dark:text-cyan-400", children: item.year }), _jsxs("div", { children: [_jsx("h3", { className: "text-base font-semibold text-foreground", children: item.title }), _jsx("p", { className: "mt-1 text-sm leading-relaxed text-muted-foreground", children: item.body })] })] })] }, item.year))) })] }), _jsxs(Section, { id: "capabilities", className: "border-t border-border", children: [_jsx(SectionHeading, { eyebrow: "Capabilities", title: "The tools I reach for.", description: "Grouped by discipline. Each one is tied to shipped work, not a checklist." }), skillsLoading ? (_jsx(LoadingState, { label: "Loading skills\u2026" })) : skillsError ? (_jsx(ErrorState, { title: "Skills unavailable", description: skillsError, onRetry: reloadSkills })) : groupedSkills.length === 0 ? (_jsx(EmptyState, { icon: Layers, title: "No skills published yet", description: "Skill records are added through the admin dashboard and appear here once published." })) : (_jsx("div", { className: "grid gap-5 sm:grid-cols-2 lg:grid-cols-3", children: groupedSkills.map(([category, names]) => (_jsxs("div", { className: "rounded-2xl border border-border bg-card p-5 transition-colors hover:border-cyan-500/30", children: [_jsxs("div", { className: "flex items-center justify-between", children: [_jsx("h3", { className: "text-sm font-semibold text-foreground", children: skillCategoryLabels[category] ?? category }), _jsx("span", { className: "text-xs text-muted-foreground", children: names.length })] }), _jsx("div", { className: "mt-4 flex flex-wrap gap-1.5", children: names.slice(0, 8).map((name) => (_jsx(TechBadge, { children: name }, name))) })] }, category))) })), !skillsLoading && !skillsError && skills.length > 0 ? (_jsx("div", { className: "mt-8 text-center", children: _jsxs(ButtonLink, { to: "/skills", variant: "outline", size: "sm", children: ["View full toolkit", _jsx(ArrowUpRight, { className: "h-4 w-4", "aria-hidden": "true" })] }) })) : null] }), _jsxs(Section, { id: "certificates", className: "border-t border-border bg-secondary/30", children: [_jsx(SectionHeading, { eyebrow: "Recognition", title: "Certificates and training.", description: "Formal programs and credentials, added as they are completed." }), certificatesLoading ? (_jsx(LoadingState, { label: "Loading certificates\u2026" })) : certificatesError ? (_jsx(ErrorState, { title: "Certificates unavailable", description: certificatesError, onRetry: reloadCertificates })) : certificates.length === 0 ? (_jsx(EmptyState, { icon: Award, title: "No certificates published yet", description: "Certificates are added through the admin dashboard and appear here once published. In the meantime, the work above is the strongest signal." })) : (_jsx("div", { className: "grid gap-5 md:grid-cols-2 lg:grid-cols-3", children: certificates.slice(0, 3).map((certificate) => (_jsxs("article", { className: "flex flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-cyan-500/30", children: [_jsxs("div", { className: "flex items-center gap-3", children: [_jsx("span", { className: "flex h-9 w-9 items-center justify-center rounded-lg bg-secondary", children: _jsx(Award, { className: "h-4 w-4 text-cyan-700 dark:text-cyan-400", "aria-hidden": "true" }) }), _jsxs("div", { className: "min-w-0", children: [_jsx("h3", { className: "truncate text-base font-semibold text-foreground", children: certificate.title }), _jsx("p", { className: "text-xs text-muted-foreground", children: certificate.issuer })] })] }), _jsx("p", { className: "mt-3 text-xs text-muted-foreground", children: certificate.issueDate }), certificate.verificationUrl ? (_jsxs("a", { href: certificate.verificationUrl, target: "_blank", rel: "noopener noreferrer", className: "mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground", children: ["Verify", _jsx(ArrowUpRight, { className: "h-4 w-4", "aria-hidden": "true" })] })) : null] }, certificate._id))) })), !certificatesLoading && !certificatesError && certificates.length > 0 ? (_jsx("div", { className: "mt-8 text-center", children: _jsxs(ButtonLink, { to: "/certificates", variant: "outline", size: "sm", children: ["View all certificates", _jsx(ArrowUpRight, { className: "h-4 w-4", "aria-hidden": "true" })] }) })) : null] }), _jsx(Section, { id: "contact-cta", className: "border-t border-border", children: _jsx("div", { className: "rounded-3xl border border-border bg-card p-8 sm:p-12", children: _jsxs("div", { className: "grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-end", children: [_jsxs("div", { children: [_jsx("p", { className: "text-xs font-medium uppercase tracking-[0.22em] text-cyan-700 dark:text-cyan-400", children: "Contact" }), _jsx("h2", { className: "mt-4 text-3xl font-semibold tracking-tight sm:text-4xl", children: "Have a project worth building?" }), _jsx("p", { className: "mt-4 max-w-xl text-base leading-relaxed text-muted-foreground", children: "I'm open to selective collaborations across web platforms, mobile products and applied AI. Tell me about the problem and I'll tell you if I'm the right person for it." })] }), _jsxs("div", { className: "flex flex-wrap gap-3 md:justify-end", children: [_jsxs(ButtonLink, { to: "/contact", size: "lg", children: ["Start a conversation", _jsx(ArrowUpRight, { className: "h-4 w-4", "aria-hidden": "true" })] }), _jsx("a", { href: siteConfig.whatsapp, target: "_blank", rel: "noopener noreferrer", className: "inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-border px-7 text-base font-medium transition-colors hover:bg-secondary", children: "WhatsApp" })] })] }) }) })] }));
+}
+export default Home;
