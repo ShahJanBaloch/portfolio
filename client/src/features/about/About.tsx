@@ -1,5 +1,5 @@
-import { ArrowUpRight, Code2, GraduationCap, MapPin } from "lucide-react";
-import profileImage from "../../../profile images/Shah Jan Profile Pic.jpg";
+﻿import { ArrowUpRight, Code2, GraduationCap, MapPin } from "lucide-react";
+const profileImage = "/images/profile.jpg";
 import { MetaTag } from "../../components/MetaTag";
 import { Section, SectionHeading } from "../../components/ui/Section";
 import { ButtonLink } from "../../components/ui/Button";
