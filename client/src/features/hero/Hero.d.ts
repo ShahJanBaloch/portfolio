@@ -1,2 +1,2 @@
-export declare const Hero: () => import("react").JSX.Element;
+export declare function Hero(): import("react").JSX.Element;
 export default Hero;
