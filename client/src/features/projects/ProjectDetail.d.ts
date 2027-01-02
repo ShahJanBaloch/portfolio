@@ -1,2 +1,2 @@
-declare const ProjectDetail: () => import("react").JSX.Element;
+export declare function ProjectDetail(): import("react").JSX.Element;
 export default ProjectDetail;
